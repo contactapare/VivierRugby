@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observatoire du vivier — Démographie & licenciés du rugby français · APARE</title>
+<style>
+  :root{
+    --ink:#0E1C2B;        /* navy ink */
+    --ink-2:#1C3A52;      /* secondary navy */
+    --paper:#F4F1EA;      /* warm paper */
+    --paper-2:#FBFAF6;    /* card surface */
+    --line:#D9D2C4;       /* hairline */
+    --line-2:#C4BBA8;
+    --rouge:#B5302A;      /* alert / décline rugby red */
+    --rouge-soft:#E9C9C6;
+    --vert:#2F6E4F;       /* growth lever (féminisation) */
+    --vert-soft:#CADdCF;
+    --gold:#B7892F;       /* highlight */
+    --muted:#6B6557;
+    --muted-2:#8A8475;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    font-feature-settings:"tnum" 1,"kern" 1;
+  }
+  .mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* ---------- header ---------- */
+  header.top{background:var(--ink);color:var(--paper);border-bottom:3px solid var(--rouge)}
+  .top .wrap{padding:30px 22px 26px}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  h1.title{font-size:clamp(26px,4.4vw,44px);line-height:1.05;margin:.3em 0 .15em;font-weight:800;letter-spacing:-.01em}
+  .title .em{color:#E7B86A}
+  .lede{max-width:760px;color:#C9D2DB;font-size:16.5px;margin:.5em 0 0}
+  .src-stamp{margin-top:16px;font-size:12px;color:#8FA0B0;letter-spacing:.02em}
+  .src-stamp b{color:#C9D2DB;font-weight:600}
+
+  /* ---------- logo APARE ---------- */
+  .apare-lock{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .apare-lock .em{flex:0 0 auto}
+  .apare-word{font-weight:800;letter-spacing:.06em;line-height:1}
+  .apare-word .big{font-size:22px}
+  .apare-tag{font-size:10px;letter-spacing:.04em;font-weight:600;margin-top:3px;opacity:.85}
+  header.top .apare-word{color:var(--paper)} header.top .apare-tag{color:#9FB0C0}
+  footer .apare-word{color:var(--paper)} footer .apare-tag{color:#8FA0B0}
+  .nav-mark{display:flex;align-items:center;gap:7px;padding:9px 14px 0 0;flex:0 0 auto}
+  .nav-mark .nm-word{font-weight:800;letter-spacing:.05em;font-size:13px;color:var(--ink)}
+  .sec-eyebrow{display:flex;align-items:center;gap:9px}
+  .sec-mark{flex:0 0 auto;opacity:.95}
+  footer .apare-lock{margin-bottom:14px}
+
+  .logo-chip{background:#fff;border-radius:7px;padding:9px 12px;display:inline-flex;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.20)}
+  .logo-chip img{display:block;height:40px;width:auto}
+  footer .logo-chip img{height:32px}
+  .nav-mark img{display:block;height:24px;width:auto}
+  .sec-mark img{display:block;height:22px;width:auto}
+
+  /* ---------- nav ---------- */
+  nav.tabs{position:sticky;top:0;z-index:50;background:var(--paper-2);border-bottom:1px solid var(--line-2);
+    box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;padding:0 14px;scrollbar-width:thin}
+  nav.tabs button{
+    appearance:none;border:0;background:none;cursor:pointer;white-space:nowrap;
+    padding:14px 14px 12px;font-size:13.5px;font-weight:600;color:var(--muted);
+    border-bottom:2.5px solid transparent;letter-spacing:.01em;font-family:inherit;
+  }
+  nav.tabs button .n{font:600 11px/1 ui-monospace,monospace;color:var(--line-2);margin-right:7px}
+  nav.tabs button:hover{color:var(--ink)}
+  nav.tabs button.active{color:var(--ink);border-bottom-color:var(--rouge)}
+  nav.tabs button.active .n{color:var(--rouge)}
+
+  /* ---------- panels ---------- */
+  main .panel{display:none;padding:34px 0 60px}
+  main .panel.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .sec-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rouge);font-weight:700}
+  h2{font-size:clamp(21px,3vw,30px);font-weight:800;letter-spacing:-.01em;margin:.25em 0 .15em}
+  h3{font-size:18px;font-weight:700;margin:1.8em 0 .6em;letter-spacing:-.005em}
+  h3 .num{font:700 13px/1 ui-monospace,monospace;color:var(--rouge);margin-right:8px}
+  p{margin:.7em 0}
+  .intro{max-width:820px;color:var(--ink-2);font-size:16.5px}
+  a{color:var(--ink-2);text-decoration-color:var(--line-2);text-underline-offset:2px}
+
+  /* cards / grid */
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:18px 18px 16px}
+  .card.flush{padding:0;overflow:hidden}
+
+  /* stat block */
+  .stat{background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:18px;position:relative}
+  .stat .k{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat .v{font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1;margin:.28em 0 .1em;letter-spacing:-.02em}
+  .stat .sub{font-size:13px;color:var(--muted)}
+  .stat.alert{border-left:3px solid var(--rouge)} .stat.alert .v{color:var(--rouge)}
+  .stat.good{border-left:3px solid var(--vert)} .stat.good .v{color:var(--vert)}
+  .stat.neutral{border-left:3px solid var(--ink-2)}
+
+  /* tags */
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:2px;
+    background:var(--ink);color:var(--paper);text-transform:uppercase;vertical-align:middle}
+  .tag.r{background:var(--rouge)} .tag.g{background:var(--vert)} .tag.o{background:var(--gold)}
+  .tag.ghost{background:none;color:var(--muted);border:1px solid var(--line-2)}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;
+     background:#EFEADF;position:sticky;top:0;cursor:pointer;user-select:none}
+  th.sorted::after{content:" ▾";color:var(--rouge)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+  tbody tr:hover{background:#EFEADF}
+  .scrollbox{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:3px}
+
+  .note{font-size:12.5px;color:var(--muted);border-left:2px solid var(--line-2);padding:2px 0 2px 12px;margin:14px 0}
+  .src{font-size:11.5px;color:var(--muted-2);margin-top:6px}
+  .src b{color:var(--muted);font-weight:600}
+
+  .callout{border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--paper-2);
+    border-radius:3px;padding:16px 18px;margin:18px 0}
+  .callout.r{border-left-color:var(--rouge)}
+  .callout.g{border-left-color:var(--vert)}
+  .callout h4{margin:0 0 .35em;font-size:15px;font-weight:800}
+
+  /* bars */
+  .bar-row{display:grid;grid-template-columns:170px 1fr 78px;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+  .bar-row .lab{font-weight:600}
+  .bar-track{background:#E7E1D4;border-radius:2px;height:18px;position:relative;overflow:hidden}
+  .bar-fill{height:100%;background:var(--ink-2);border-radius:2px}
+  .bar-fill.rug{background:var(--rouge)}
+  .bar-val{text-align:right;font-family:ui-monospace,monospace;font-size:13px;color:var(--ink)}
+  @media(max-width:560px){.bar-row{grid-template-columns:120px 1fr 60px}}
+
+  /* svg chart container */
+  figure{margin:18px 0;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:16px}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* controls / simulator */
+  .ctrls{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:760px){.ctrls{grid-template-columns:1fr}}
+  .ctrl label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+  .ctrl .hint{font-size:12px;color:var(--muted);font-weight:400}
+  .ctrl output{float:right;font-family:ui-monospace,monospace;color:var(--rouge);font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--rouge)}
+  select{font:inherit;padding:6px 8px;border:1px solid var(--line-2);border-radius:3px;background:var(--paper-2)}
+
+  /* funnel */
+  .funnel-step{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:flex-start;margin:0 0 2px}
+  .funnel-step .fn{font:800 15px/1 ui-monospace,monospace;color:var(--paper);background:var(--ink);
+    width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:3px;margin-top:2px}
+  .funnel-step:nth-child(2) .fn{background:var(--ink-2)}
+  .funnel-step:nth-child(3) .fn{background:#3C5A72}
+  .funnel-step:nth-child(4) .fn{background:#5E7488}
+  .funnel-step:nth-child(5) .fn{background:var(--gold)}
+  .funnel-bar{height:6px;background:var(--rouge);margin:10px 0 16px;border-radius:3px}
+
+  ul.clean{margin:.6em 0;padding-left:1.2em}
+  ul.clean li{margin:.45em 0}
+  .q{border:1px solid var(--line);border-radius:3px;background:var(--paper-2);padding:16px 18px;margin:12px 0}
+  .q .qh{font-weight:800;font-size:15.5px;margin-bottom:.3em}
+  .q .ql{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--rouge);text-transform:uppercase}
+
+  .fbtn{appearance:none;border:1px solid var(--line-2);background:var(--paper-2);color:var(--muted);font:600 13px/1 inherit;padding:8px 13px;border-radius:3px;cursor:pointer;margin:0 6px 8px 0}
+  .fbtn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .qtag{display:inline-block;font:700 11px/1 inherit;padding:4px 9px;border-radius:2px;color:#fff;letter-spacing:.02em}
+
+  footer{background:var(--ink);color:#9FB0C0;font-size:12.5px;padding:26px 0 34px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;align-items:baseline}
+  footer b{color:var(--paper)}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 0}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .pill{font:700 11px/1 ui-monospace,monospace;padding:3px 7px;border-radius:2px;border:1px solid var(--line-2);color:var(--muted)}
+  .cert{background:var(--vert-soft);border-color:#9bbfa8;color:#244c37}
+  .proj{background:#EFE3CF;border-color:#d8c294;color:#7a5d24}
+  .matrix td{text-align:center;font-family:ui-monospace,monospace;font-size:12.5px;padding:6px 4px}
+  .matrix td.lab{text-align:left;font-weight:700;font-family:inherit}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="apare-lock" id="hdr-logo"></div>
+    <div class="eyebrow">APARE · Observatoire stratégique du rugby — note de travail</div>
+    <h1 class="title">Le vivier est déjà <span class="em">écrit</span>.<br>Les licenciés de demain sont nés hier.</h1>
+    <p class="lede">Outil d'analyse de la démographie des classes d'âge et de la base de licenciés du rugby
+      français — par sport, par région, par sexe et par territoire. Conçu pour confronter le potentiel
+      démographique 2026-2040 aux attentes de développement de la pratique.</p>
+    <div class="src-stamp">Sources primaires : <b>INSEE</b> (état civil, projections Omphale 2022) ·
+      <b>INJEP-MEDES</b> (recensement annuel des licences) · <b>Éducation nationale / UNSS-USEP</b>.
+      Données arrêtées à juin 2026 — millésimes détaillés au panneau « Méthodologie ».</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap" id="tabbar">
+    <div class="nav-mark" id="nav-logo"></div>
+    <button class="active" data-t="synthese"><span class="n">00</span>Synthèse</button>
+    <button data-t="demo"><span class="n">01</span>Démographie & viviers</button>
+    <button data-t="territoire"><span class="n">02</span>Territoires</button>
+    <button data-t="sports"><span class="n">03</span>Rugby vs autres sports</button>
+    <button data-t="genre"><span class="n">04</span>Filles & garçons</button>
+    <button data-t="ecole"><span class="n">05</span>École & EPS</button>
+    <button data-t="simu"><span class="n">06</span>Simulateur</button>
+    <button data-t="questions"><span class="n">07</span>Questions & leviers</button>
+    <button data-t="clubs"><span class="n">08</span>Clubs APARE × QPV</button>
+    <button data-t="method"><span class="n">09</span>Méthodologie & sources</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== 00 SYNTHÈSE ===================== -->
+<section class="panel active" id="synthese">
+  <div class="wrap">
+    <div class="sec-eyebrow">Tableau de bord</div>
+    <h2>Ce que disent les chiffres exacts</h2>
+    <p class="intro">Trois faits structurent toute la réflexion. (1) Les naissances françaises ont chuté de
+      <b>−21,5 %</b> entre 2010 et 2024. (2) Les enfants qui alimenteront les écoles de rugby jusque
+      vers <b>2038</b> sont déjà nés : leur nombre n'est plus une hypothèse, c'est une donnée. (3) Le rugby
+      reste un sport de niche (≈ 350 700 licences, 2 % des licences sportives), très concentré géographiquement,
+      et dont la seule dynamique réellement haussière est la <b>féminisation</b>.</p>
+
+    <div class="grid g4" style="margin:22px 0 6px">
+      <div class="stat alert"><div class="k">Naissances 2024</div><div class="v">660 787</div><div class="sub">−21,5 % vs pic 2010 (≈ 832 800)</div></div>
+      <div class="stat alert"><div class="k">Fécondité 2024 (ICF)</div><div class="v">1,62</div><div class="sub">plus bas depuis 1919</div></div>
+      <div class="stat neutral"><div class="k">Licences rugby (FFR)</div><div class="v">≈ 350 700</div><div class="sub">2022 · âge médian 19,5 ans</div></div>
+      <div class="stat good"><div class="k">Part féminine rugby</div><div class="v">12 %</div><div class="sub">licences ✕2 depuis 2016 · +38 % en 2025*</div></div>
+    </div>
+    <p class="src">* hausse provisoire des licenciées entre les rentrées 2024 et 2025 (effet Coupe du monde féminine), annoncée par la FFR.
+      Sources : INSEE, Bilan démographique 2024 & Naissances 2024 ; INJEP-MEDES, recensement des licences 2022.</p>
+
+    <div class="callout r">
+      <h4>La thèse centrale, en une phrase</h4>
+      <p style="margin:.2em 0">Le rugby ne peut pas attendre sa croissance de la démographie : le « réservoir »
+      des 5-14 ans va se contracter mécaniquement d'environ <b>−15 à −20 %</b> d'ici 2035-2038, et cette baisse
+      est <b>déjà verrouillée</b> par les naissances passées. Toute progression du nombre de licenciés devra donc venir
+      du <b>taux de pénétration</b> (capter une part plus large de chaque classe d'âge), de la <b>féminisation</b>,
+      du <b>levier scolaire</b>, et d'un <b>redéploiement territorial</b> — pas d'un vivier qui grossit.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-top:.2em"><span class="num">A</span>Le vivier des écoles de rugby (5-14 ans, France)</h3>
+        <figure id="fig-synth-vivier" style="margin:8px 0 0;border:0;padding:0;background:none"></figure>
+        <p class="src">Calcul : classe d'âge « X ans en année Y » = naissances de l'année (Y−X).
+          Zone certaine = générations déjà nées (≤ 2024). Source naissances : INSEE, état civil.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:.2em"><span class="num">B</span>Où se joue le rugby — licences /1 000 hab.</h3>
+        <div id="bars-synth-region" style="margin-top:10px"></div>
+        <p class="src">Licences rugby pour 1 000 habitants, 2022. Source : INSEE/INJEP, « Panorama des licences olympiques » (IP n°1992).</p>
+      </div>
+    </div>
+
+    <h3><span class="num">C</span>Lecture rapide des 8 panneaux de l'outil</h3>
+    <div class="grid g4">
+      <div class="card"><span class="tag">01</span><p style="font-size:14px;margin:.6em 0 0"><b>Démographie & viviers.</b> Courbe des naissances, matrice classe d'âge × année, garçons/filles, scénarios INSEE, <b>baby rugby (3-5 ans)</b>.</p></div>
+      <div class="card"><span class="tag">02</span><p style="font-size:14px;margin:.6em 0 0"><b>Territoires.</b> 101 départements, façade atlantique vs Sud-Ouest historique, urbain/rural.</p></div>
+      <div class="card"><span class="tag">03</span><p style="font-size:14px;margin:.6em 0 0"><b>Rugby vs sports.</b> Football, basket, hand, judo… concurrence sur la même classe d'âge.</p></div>
+      <div class="card"><span class="tag">04</span><p style="font-size:14px;margin:.6em 0 0"><b>Filles & garçons.</b> Le seul moteur de croissance crédible, ses limites et son potentiel.</p></div>
+      <div class="card"><span class="tag">05</span><p style="font-size:14px;margin:.6em 0 0"><b>École & EPS.</b> UNSS, USEP, 2h de sport au collège, convention FFR-UNSS : l'entonnoir de recrutement.</p></div>
+      <div class="card"><span class="tag">06</span><p style="font-size:14px;margin:.6em 0 0"><b>Simulateur.</b> Vivier × pénétration × féminisation → licenciés projetés 2030/2035/2040.</p></div>
+      <div class="card"><span class="tag">07</span><p style="font-size:14px;margin:.6em 0 0"><b>Questions & leviers.</b> Les interrogations stratégiques à instruire avec la FFR/LNR.</p></div>
+      <div class="card"><span class="tag o">08</span><p style="font-size:14px;margin:.6em 0 0"><b>Méthodologie.</b> Provenance exacte, fichiers open data à brancher, limites assumées.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 01 DÉMOGRAPHIE ===================== -->
+<section class="panel" id="demo">
+  <div class="wrap">
+    <div class="sec-eyebrow">Panneau 01</div>
+    <h2>Démographie & viviers — la matière première</h2>
+    <p class="intro">Le rugby recrute l'essentiel de ses pratiquants entre 5 et 14 ans (écoles de rugby M6→M14).
+      Le nombre d'enfants disponibles dans chaque classe d'âge n'est pas un pari : pour toutes les années
+      jusqu'à ~2038, ces enfants <b>sont déjà nés</b>. La donnée fondatrice est donc la courbe des naissances.</p>
+
+    <h3><span class="num">1.1</span>La chute des naissances (France entière, 2010-2024)</h3>
+    <figure id="fig-births"></figure>
+    <div class="legend">
+      <span><i style="background:var(--ink-2)"></i>Naissances observées (INSEE, champ France)</span>
+      <span><i style="background:var(--rouge)"></i>Pic 2010 → 2025 (p) : ≈ −22,6 %</span>
+    </div>
+    <p class="src"><b>Source :</b> INSEE, Chiffres-clés « Naissances et taux de natalité », mis à jour le 13/01/2026
+      (statistiques d'état civil, champ France). <b>Valeurs officielles vérifiées</b> : 2014 = 818 565 ; 2017 = 769 553 ;
+      2019 = 753 383 ; 2020 = 735 196 ; 2021 = 742 052 ; 2022 = 725 997 ; 2023 = 677 803 (p) ; 2024 = 660 787 (p) ;
+      2025 = 645 000 (p). Années 2010-2013 : série INSEE de référence. ICF 2024 = 1,62 ; 2023 = 1,66.
+      INSEE chiffre la baisse à −21,5 % entre 2024 et le pic de 2010 ; la chute se poursuit en 2025.</p>
+
+    <div class="callout">
+      <h4>Le mécanisme « déjà né »</h4>
+      <p style="margin:.2em 0">Un enfant qui a <b>l'âge A</b> en <b>année Y</b> est né en <b>(Y − A)</b>.
+      Comme les naissances sont connues jusqu'en 2024, le nombre d'enfants de :</p>
+      <ul class="clean" style="margin:.3em 0">
+        <li><b>5 ans est connu jusqu'en 2030</b> (génération 2025),</li>
+        <li><b>10 ans jusqu'en 2035</b>, <b>14 ans jusqu'en 2039</b>.</li>
+      </ul>
+      <p style="margin:.2em 0">Autrement dit, <b>tout le vivier des écoles de rugby jusqu'à la fin des années 2030 est déjà déterminé.</b>
+      Les générations « pleines » (2010-2014, ~810-830 k) sont progressivement remplacées par des générations
+      « creuses » (2023-2024, ~660-680 k).</p>
+    </div>
+
+    <h3><span class="num">1.2</span>Matrice classe d'âge × année — nombre d'enfants en France</h3>
+    <p style="max-width:820px">Sélectionnez le sexe. Les cellules <span class="pill cert">vertes</span> reposent sur des
+      générations déjà nées (donnée quasi-certaine, hors solde migratoire) ; les cellules
+      <span class="pill proj">ocre</span> dépendent d'une hypothèse de natalité future (scénario réglable au panneau 06).</p>
+    <div style="margin:10px 0 6px">
+      <label style="font-size:13px;font-weight:700;margin-right:10px">Population :</label>
+      <select id="sexSel">
+        <option value="all">Ensemble (garçons + filles)</option>
+        <option value="boys">Garçons</option>
+        <option value="girls">Filles</option>
+      </select>
+    </div>
+    <div class="scrollbox"><div id="matrix"></div></div>
+    <p class="src">Répartition par sexe : sex-ratio à la naissance de 105 garçons / 100 filles (≈ 51,2 % / 48,8 %),
+      conforme aux séries INSEE. Hypothèse de natalité 2026+ par défaut : maintien au niveau 2025 (645 000) — modifiable au simulateur.
+      Hors mortalité infantile (négligeable à ces âges) et solde migratoire.</p>
+
+    <h3><span class="num">1.3</span>Les scénarios de projection INSEE (Omphale 2022)</h3>
+    <div class="grid g3">
+      <div class="stat neutral"><div class="k">Scénario central</div><div class="v" style="font-size:26px">68,1 M</div><div class="sub">habitants en 2070, après pic à 69,3 M en 2044</div></div>
+      <div class="stat neutral"><div class="k">ICF — fourchette retenue</div><div class="v" style="font-size:26px">1,6 – 2,0</div><div class="sub">bas / haut ; central proche de l'actuel</div></div>
+      <div class="stat neutral"><div class="k">Régions en recul</div><div class="v" style="font-size:26px">1/3</div><div class="sub">des régions perdraient des habitants d'ici 2070</div></div>
+    </div>
+    <p class="src"><b>Source :</b> INSEE, « Projections de population 2018-2070 » (Omphale 2022), Insee Première n°1930 et
+      tableaux détaillés par département (sexe × âge quinquennal × année). Lien exact au panneau 08.</p>
+    <div class="note">Important : même le scénario INSEE le plus optimiste de fécondité (ICF remontant à 2,0) ne
+      modifie pas le vivier des 5-14 ans avant le milieu des années 2030, puisqu'il ne joue que sur les
+      naissances <i>futures</i>. La contraction de court/moyen terme est insensible aux hypothèses.</div>
+
+    <h3><span class="num">1.4</span>Baby rugby (M6, 3-5 ans) — la captation la plus précoce</h3>
+    <p style="max-width:840px">Le baby rugby est la catégorie <b>M6</b> : depuis 2020, un enfant peut être licencié dès
+      <b>3 ans révolus</b>. C'est une activité d'éveil et de motricité <b>sans contact</b> (pas de rencontres avant 5 ans),
+      adossée aux apprentissages de la maternelle. Stratégiquement, c'est l'arme pour faire entrer le rugby dans l'arbitrage
+      familial <b>avant le football et le judo</b> (âge médian d'entrée : rugby 19,5 ans, football 15,5, judo 8,5) — et pour
+      neutraliser le frein n°1 des familles, la peur du contact, qui n'existe pas à cet âge.</p>
+
+    <div class="grid g4" style="margin:16px 0 6px">
+      <div class="stat neutral"><div class="k">Vivier 3-5 ans — 2026</div><div class="v" id="baby-2026" style="font-size:26px">—</div><div class="sub">enfants nés 2021-2023 (déjà nés, certain)</div></div>
+      <div class="stat good"><div class="k">Licenciés M6 — évolution</div><div class="v" style="font-size:26px">+148 %</div><div class="sub">depuis 2017-2018 (FFR)</div></div>
+      <div class="stat good"><div class="k">Écoles de rugby avec M6</div><div class="v" style="font-size:26px">75 %</div><div class="sub">en 2022-2023 ; +65 % de clubs M6 depuis 2020-21</div></div>
+      <div class="stat alert"><div class="k">Vivier 3-5 ans — 2030</div><div class="v" id="baby-2030" style="font-size:26px">—</div><div class="sub" id="baby-var">— vs 2026</div></div>
+    </div>
+
+    <figure id="fig-baby"></figure>
+    <div class="legend"><span><i style="background:var(--ink-2)"></i>Vivier 3-5 ans observé</span><span><i style="background:var(--gold)"></i>Projection (natalité 2025 maintenue)</span></div>
+    <p class="src"><b>Sources :</b> FFR, « Baby Rugby » (catégorie M6, officialisée 2020 ; +148 % de licenciés depuis 2017-2018 ;
+      +65 % de clubs M6 depuis 2020-2021 ; 75 % des écoles de rugby ont des M6 en 2022-2023). Vivier 3-5 ans : naissances INSEE
+      (2021-2023 observées ; 2025+ projetées au niveau 2024). Le baby rugby ne crée pas d'enfants : il capte plus tôt une part d'un vivier qui décroît aussi (~−10 % d'ici 2030).</p>
+
+    <div class="callout g">
+      <h4>Impact pour les clubs APARE et leurs bassins</h4>
+      <p style="margin:.2em 0">À <b>court terme</b>, le baby rugby élargit le haut de l'entonnoir : plus de licences sur le bassin
+      et surtout l'<b>attachement précoce des familles</b> à la marque du club (un enfant inscrit à 3 ans = des parents dans
+      l'écosystème pour 15 ans : bénévoles, abonnés, billetterie). À <b>long terme</b>, c'est de la profondeur de vivier pour la
+      formation — mais sans illusion : le baby rugby produit du volume et de la fidélité, pas des pros à 4 ans. <b>Le facteur
+      critique est la rétention M6 → M8 → M10</b> : capter à 3 ans ne sert à rien si l'on perd l'enfant à 7, ce qui suppose
+      encadrement qualifié (Brevet Fédéral Baby Rugby), créneaux et éducateurs dédiés. C'est aussi le meilleur véhicule pour la
+      <b>mixité</b> (naturelle à cet âge) et pour les <b>QPV</b> (éveil sans contact, finançable via les aides « clubs QPV »).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 TERRITOIRES ===================== -->
+<section class="panel" id="territoire">
+  <div class="wrap">
+    <div class="sec-eyebrow">Panneau 02</div>
+    <h2>Territoires — le rugby n'est pas national, il est régional</h2>
+    <p class="intro">Le rugby pèse en moyenne <b>5 licences pour 1 000 habitants</b> en France, mais
+      <b>12 ‰ en Occitanie</b> et <b>11 ‰ en Nouvelle-Aquitaine</b> — deux fois la moyenne. La question
+      démographique se pose donc différemment selon les bassins : le Sud-Ouest historique cumule forte pénétration
+      <i>et</i> vieillissement, tandis que la façade atlantique et les couronnes périurbaines concentrent
+      à la fois les enfants et la marge de progression.</p>
+
+    <h3><span class="num">2.1</span>Pénétration du rugby par région (licences /1 000 hab., 2022)</h3>
+    <div id="bars-region-rug"></div>
+    <p class="src"><b>Source :</b> INSEE/INJEP, IP n°1992, figure 2.</p>
+
+    <h3><span class="num">2.2</span>Densité sportive globale par département (toutes féd. olympiques d'été /1 000 hab.)</h3>
+    <p style="max-width:820px">Indicateur de « culture club » du territoire (toutes disciplines confondues). Le rugby se greffe
+      d'autant mieux que ce socle est élevé. Cliquez sur un en-tête pour trier.</p>
+    <div class="scrollbox"><table id="dep-table">
+      <thead><tr>
+        <th data-c="0">N°</th><th data-c="1">Département</th>
+        <th class="num sorted" data-c="2">Licences /1 000 hab.</th>
+        <th class="num" data-c="3">Licences (total)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="src"><b>Source :</b> INSEE/INJEP, IP n°1992, figure 1 — fédérations olympiques d'été, 2022 ;
+      population INSEE au 01/01/2022. Toutes disciplines (pas seulement le rugby).</p>
+
+    <h3><span class="num">2.3</span>Ville ou campagne ? Le rugby, sport le plus rural des grands sports</h3>
+    <div id="bars-urbrur"></div>
+    <p class="src"><b>Source :</b> INSEE/INJEP, IP n°1992, figure 3 (2021). Répartition des licences par type de commune de résidence.</p>
+    <div class="callout r">
+      <h4>Le ciseau territorial</h4>
+      <p style="margin:.2em 0">Le rugby est sur-représenté dans le rural et le périurbain (42 % de ses licences),
+      or ce sont précisément les espaces où l'on compte le plus de familles avec enfants… <i>mais aussi</i>
+      ceux où des clubs ruraux ont déjà disparu ou fusionné faute d'effectifs jeunes. À l'inverse, la croissance
+      démographique se concentre sur la façade atlantique et les couronnes urbaines à densité intermédiaire,
+      où le rugby reste sous-implanté. <b>L'enjeu n'est pas seulement « combien d'enfants », mais « où ».</b></p>
+    </div>
+
+    <h3><span class="num">2.4</span>Le paradoxe urbain : la jeunesse est là où le rugby n'est pas</h3>
+    <p class="intro">La France est devenue un pays urbain : <b>93 % des habitants</b> vivent dans l'aire d'attraction d'une ville,
+      et la croissance se concentre dans les grandes aires. En leur cœur, les quartiers prioritaires (QPV) sont les
+      <b>territoires les plus jeunes de France</b> — et précisément ceux où le rugby est quasi absent. C'est là que se
+      joue, ou se perd, le vivier urbain de demain.</p>
+
+    <div class="grid g4" style="margin:18px 0 6px">
+      <div class="stat neutral"><div class="k">Habitants en QPV</div><div class="v" style="font-size:26px">5,4 M</div><div class="sub">≈ 1 360 quartiers · 8 % de la population</div></div>
+      <div class="stat neutral"><div class="k">Moins de 25 ans en QPV</div><div class="v" style="font-size:26px">39 %</div><div class="sub">vs 30 % env. urbains · 29 % France métro</div></div>
+      <div class="stat good"><div class="k">Familles de 3-4 enfants</div><div class="v" style="font-size:26px">26 %</div><div class="sub">vs 15 % ailleurs : natalité plus forte</div></div>
+      <div class="stat alert"><div class="k">Part des licences sportives</div><div class="v" style="font-size:26px">4 %</div><div class="sub">pour 8 % de la population : pénétration ÷ 2</div></div>
+    </div>
+
+    <h4 style="margin:1.4em 0 .4em;font-size:15px">Le décrochage : 8 % de la population, 4 % des licences</h4>
+    <div class="bar-row"><div class="lab">Part de la population</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">8 %</div></div>
+    <div class="bar-row"><div class="lab">Part des licences sport.</div>
+      <div class="bar-track"><div class="bar-fill rug" style="width:50%"></div></div><div class="bar-val">4 %</div></div>
+    <p class="src">Licences sportives délivrées aux résidents de QPV, 2019. Source : INJEP-MEDES, recensement des licences (géoréférencement INSEE).</p>
+
+    <h4 style="margin:1.4em 0 .4em;font-size:15px">Et là où il y a des licences, c'est le football qui rafle la mise</h4>
+    <div class="bar-row"><div class="lab">Football — en QPV</div>
+      <div class="bar-track"><div class="bar-fill rug" style="width:92%"></div></div><div class="bar-val">27,7 %</div></div>
+    <div class="bar-row"><div class="lab">Football — autres quartiers</div>
+      <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><div class="bar-val">13,4 %</div></div>
+    <p class="src">Part du football dans les licences sportives. Source : ONPV, étude « Pratiques sportives et équipements
+      dans les QPV », décembre 2025. Neuf terrains de grands jeux sur dix y sont dédiés au football ; les terrains de
+      rugby y sont quasi absents. Pratique sportive globale : 78 % des habitants de QPV vs 88 % hors QPV. Licences féminines en QPV : ≈ 3,4 %.</p>
+
+    <div class="callout r">
+      <h4>Le clou à enfoncer</h4>
+      <p style="margin:.2em 0">La démographie rugbystique se joue désormais <b>en ville</b>. Tant que le rugby reste un
+      sport rural, il recrute dans des territoires qui se vident et vieillissent — et il abandonne <b>5,4 millions
+      d'habitants, les plus jeunes de France</b> (39 % de moins de 25 ans, des familles nombreuses), au football, au
+      basket et à l'e-sport. Le foot y capte déjà près de trois licences sur dix ; le rugby, lui, est presque invisible.
+      <b>Si rien ne change, ce vivier urbain est perdu d'avance.</b></p>
+    </div>
+
+    <div class="callout g">
+      <h4>La fenêtre est ouverte — trois chantiers, un seul cap</h4>
+      <ul class="clean" style="margin:.3em 0">
+        <li><b>L'école</b> : seul point qui touche 100 % d'une classe d'âge, partout, y compris en QPV sans club (EPS, 2HSC, rugby <i>toucher</i> via la convention FFR-UNSS qui neutralise le frein du contact).</li>
+        <li><b>Le rugby féminin</b> : double gisement, car les filles de QPV sont les plus exclues du sport licencié (~3,4 %). Les faire entrer, c'est cumuler les deux leviers de croissance.</li>
+        <li><b>Les QPV</b> : l'État finance déjà — aide forfaitaire aux clubs en géographie prioritaire (saison 2025/26), ciblée sur les plus jeunes et les filles (licence, cotisation, équipement). Le rugby a un guichet à actionner, pas un budget à créer.</li>
+      </ul>
+    </div>
+    <p class="src"><b>Sources QPV :</b> INSEE, « Portrait des nouveaux QPV » (Insee Première n°2008, 28/08/2024) et recensement 2020 ;
+      INJEP-MEDES, licences géoréférencées 2019 ; ONPV, étude pratiques sportives en QPV, décembre 2025 ;
+      INSEE, « Neuf personnes sur dix vivent dans l'aire d'attraction d'une ville » (Insee Focus n°211).</p>
+  </div>
+</section>
+
+<!-- ===================== 03 SPORTS ===================== -->
+<section class="panel" id="sports">
+  <div class="wrap">
+    <div class="sec-eyebrow">Panneau 03</div>
+    <h2>Rugby vs autres sports — la concurrence sur la même classe d'âge</h2>
+    <p class="intro">Le vivier des 5-14 ans est convoité par toutes les fédérations. Le football capte à lui seul
+      <b>6 fois plus</b> de licences que le rugby et reste très jeune (âge médian 15,5 ans). Comparer les
+      structures par âge, sexe et dynamique récente, c'est comprendre où le rugby gagne ou perd des arbitrages
+      familiaux à l'entrée en primaire.</p>
+
+    <h3><span class="num">3.1</span>Les 10 premières fédérations olympiques d'été (licences 2022)</h3>
+    <div id="bars-sports"></div>
+    <p class="src"><b>Source :</b> INSEE/INJEP, IP n°1992, figure 4 (2022). « Licences » et non « licenciés ».</p>
+
+    <h3><span class="num">3.2</span>Structure comparée : féminisation & âge médian</h3>
+    <div class="scrollbox"><table id="sports-table">
+      <thead><tr>
+        <th data-c="0">Fédération</th>
+        <th class="num" data-c="1">Licences 2022</th>
+        <th class="num sorted" data-c="2">Part femmes</th>
+        <th class="num" data-c="3">Âge médian</th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+    <p class="src"><b>Source :</b> INSEE/INJEP, IP n°1992, figure 4.</p>
+
+    <div class="grid g3" style="margin-top:20px">
+      <div class="stat neutral"><div class="k">Toutes fédérations 2024</div><div class="v" style="font-size:28px">17,2 M</div><div class="sub">licences annuelles (+3,8 %/an)</div></div>
+      <div class="stat good"><div class="k">Sports collectifs 2024</div><div class="v" style="font-size:28px">+7,0 %</div><div class="sub">dont rugby +13,2 % (effet CM 2023)</div></div>
+      <div class="stat neutral"><div class="k">Rugby — évolution 5 ans</div><div class="v" style="font-size:28px">+12 %</div><div class="sub">2017→2022 ; football stable</div></div>
+    </div>
+    <p class="src"><b>Sources :</b> INJEP, « Les licences annuelles des fédérations sportives en 2024 » ; IP n°1992.</p>
+
+    <div class="callout">
+      <h4>Lecture stratégique</h4>
+      <p style="margin:.2em 0">Le rebond rugby +13,2 % en 2024 est un <b>effet d'événement</b> (Coupe du monde 2023), pas un effet
+      démographique. Il faut distinguer le « pic post-CM » de la tendance de fond. Le judo (âge médian 8,5) et le football
+      (15,5) capturent l'enfant <b>plus tôt</b> que le rugby (19,5) : l'arbitrage familial à 5-6 ans se fait souvent
+      <i>avant</i> que le rugby n'entre dans le champ de vision. C'est un point d'attaque pour le levier scolaire (panneau 05).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 GENRE ===================== -->
+<section class="panel" id="genre">
+  <div class="wrap">
+    <div class="sec-eyebrow">Panneau 04</div>
+    <h2>Filles & garçons — le seul moteur réellement haussier</h2>
+    <p class="intro">Avec une base démographique en repli et une part masculine déjà mature, la quasi-totalité du
+      potentiel de croissance du rugby tient dans la <b>féminisation</b>. C'est aussi le segment où le rugby part
+      de très bas (12 % de femmes, contre 1/3 toutes fédérations).</p>
+
+    <div class="grid g4" style="margin:18px 0 4px">
+      <div class="stat good"><div class="k">Femmes — rugby</div><div class="v">12 %</div><div class="sub">des licences (2022)</div></div>
+      <div class="stat neutral"><div class="k">Femmes — toutes féd.</div><div class="v">38,9 %</div><div class="sub">2024 (+4,3 %/an)</div></div>
+      <div class="stat good"><div class="k">Licenciées rugby</div><div class="v">✕2</div><div class="sub">depuis 2016</div></div>
+      <div class="stat good"><div class="k">Rentrée 2025*</div><div class="v">+38 %</div><div class="sub">licenciées vs 2024 (provisoire FFR)</div></div>
+    </div>
+
+    <h3><span class="num">4.1</span>Part des femmes par sport — le rugby tout en bas</h3>
+    <div id="bars-fem"></div>
+    <p class="src"><b>Source :</b> INSEE/INJEP, IP n°1992, figure 4 (2022). * Hausse provisoire annoncée par la FFR (effet CM féminine 2025).</p>
+
+    <div class="callout g">
+      <h4>Le calcul de l'opportunité</h4>
+      <p style="margin:.2em 0">Si le rugby passait de 12 % à seulement <b>20 % de femmes</b> à base masculine constante,
+      cela représenterait à lui seul ~<b>+35 000 licences</b>. Atteindre la moyenne handball (38 %) doublerait quasiment
+      l'effectif total. C'est, numériquement, le seul levier capable de compenser la contraction démographique du vivier
+      masculin. À instruire : capacité d'accueil des clubs (créneaux, encadrement, équipements), continuité après l'adolescence
+      (décrochage), et arrimage au levier scolaire.</p>
+    </div>
+
+    <h3><span class="num">4.2</span>Pourquoi la démographie pèse aussi sur la féminisation</h3>
+    <p style="max-width:820px">Le potentiel féminin se recrute dans <b>les mêmes générations creuses</b> que les garçons.
+      La féminisation ne crée pas d'enfants supplémentaires : elle <b>capte une part plus large</b> d'un vivier qui rétrécit.
+      Une part de femmes qui monte sur une base de naissances qui descend peut donc se traduire par un effectif féminin qui
+      stagne en valeur absolue si le rythme de conversion ne dépasse pas le rythme de la baisse démographique.
+      Le simulateur (panneau 06) permet de tester ces deux forces opposées.</p>
+  </div>
+</section>
+
+<!-- ===================== 05 ÉCOLE ===================== -->
+<section class="panel" id="ecole">
+  <div class="wrap">
+    <div class="sec-eyebrow">Panneau 05</div>
+    <h2>École & EPS — l'entonnoir de recrutement</h2>
+    <p class="intro">Si le rugby ne peut compter ni sur plus d'enfants ni sur le football pour les lui céder,
+      reste le point de passage obligé de <b>tous</b> les enfants : l'école. C'est le seul endroit où le rugby
+      touche 100 % d'une classe d'âge, garçons et filles, dans tous les territoires — y compris ceux où il n'a pas de club.</p>
+
+    <h3><span class="num">5.1</span>L'entonnoir, de l'élève au licencié</h3>
+    <div style="margin:14px 0 6px">
+      <div class="funnel-step"><div class="fn">100%</div><div><b>Tous les élèves — EPS obligatoire</b><br><span class="hint" style="font-size:13px;color:var(--muted)">3 h/semaine au collège (école, collège, lycée). Le rugby figure parmi les ~100 activités possibles.</span></div></div>
+      <div class="funnel-bar" style="width:100%"></div>
+      <div class="funnel-step"><div class="fn">~24%</div><div><b>Sport scolaire — UNSS</b><br><span class="hint" style="font-size:13px;color:var(--muted)">1 040 000 licenciés (2e fédération de France), 40 % de filles, 23,7 % des élèves du 2nd degré. Mercredis/midis.</span></div></div>
+      <div class="funnel-bar" style="width:62%"></div>
+      <div class="funnel-step"><div class="fn">+</div><div><b>1er degré — USEP</b><br><span class="hint" style="font-size:13px;color:var(--muted)">≈ 299 000 licenciés (écoles élémentaires).</span></div></div>
+      <div class="funnel-bar" style="width:40%"></div>
+      <div class="funnel-step"><div class="fn">2H</div><div><b>« 2 heures de sport en plus » au collège</b><br><span class="hint" style="font-size:13px;color:var(--muted)">Dispositif déployé à la rentrée 2024 : créneaux périscolaires confiés aux clubs/fédérations affiliés. Porte d'entrée directe pour les clubs de rugby.</span></div></div>
+      <div class="funnel-bar" style="width:26%"></div>
+      <div class="funnel-step"><div class="fn">FFR</div><div><b>Licence club</b><br><span class="hint" style="font-size:13px;color:var(--muted)">Conversion de l'essai scolaire en pratique fédérale : c'est là que se gagne ou se perd le taux de pénétration.</span></div></div>
+    </div>
+    <p class="src"><b>Sources :</b> Éducation nationale (education.gouv.fr) ; UNSS (chiffres 2021-2022) ; INJEP, chiffres-clés du sport.</p>
+
+    <h3><span class="num">5.2</span>Les dispositifs rugby × École déjà actionnables</h3>
+    <div class="grid g2">
+      <div class="card"><span class="tag r">FFR × UNSS</span><p style="font-size:14px;margin:.6em 0 0"><b>Convention de sécurisation du rugby scolaire</b> (héritage CM 2023) : normes de pratique, formation, rugby sans plaquage. Lève le frein n°1 des familles et des chefs d'établissement (la peur du contact).</p></div>
+      <div class="card"><span class="tag">UNSS · UGSEL · USEP</span><p style="font-size:14px;margin:.6em 0 0"><b>« L'École par le Rugby » / Écol'Ovale</b> : tournois de rugby <i>toucher</i> mixtes, du primaire au lycée. Format d'entrée non-violent, parfait pour la féminisation et les territoires sans culture rugby.</p></div>
+      <div class="card"><span class="tag g">2HSC</span><p style="font-size:14px;margin:.6em 0 0"><b>« 2h de sport en plus au collège »</b> : les clubs affiliés peuvent proposer des créneaux. Levier concret pour implanter le rugby là où il n'y a pas de club, sur la façade atlantique et en périurbain.</p></div>
+      <div class="card"><span class="tag o">EPS</span><p style="font-size:14px;margin:.6em 0 0"><b>Sections sportives scolaires</b> en partenariat club ↔ collège/lycée : fidélisation et détection, mais réservées aux bassins déjà dotés d'un club structuré.</p></div>
+    </div>
+
+    <div class="callout">
+      <h4>L'argument démographique pour l'Éducation nationale</h4>
+      <p style="margin:.2em 0">L'État investit dans le sport scolaire (EPS, 2HSC, héritage des Jeux et de la CM). Le rugby peut se positionner
+      comme la discipline qui <b>maximise le rendement éducatif par enfant</b> (mixité, contact maîtrisé, esprit d'équipe) — un
+      argument d'autant plus fort que <b>chaque enfant compte davantage</b> dans des générations qui rétrécissent. À documenter avec la
+      DEPP (perspectives d'effectifs scolaires) et l'INJEP (activités des jeunes).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 SIMULATEUR ===================== -->
+<section class="panel" id="simu">
+  <div class="wrap">
+    <div class="sec-eyebrow">Panneau 06</div>
+    <h2>Simulateur — vivier × pénétration × féminisation</h2>
+    <p class="intro">Un modèle volontairement transparent : licenciés <b>5-14 ans</b> projetés =
+      (vivier démographique de la classe d'âge) × (taux de pénétration) × (effet féminisation). Réglez les hypothèses ;
+      tout est calculé en clair, chiffres affichés. À calibrer ensuite avec les données FFR réelles par âge (voir panneau 08).</p>
+
+    <div class="card" style="margin:16px 0">
+      <div class="ctrls">
+        <div class="ctrl">
+          <label>Périmètre territorial <output id="o-region"></output></label>
+          <select id="s-region" style="width:100%;margin-top:4px"></select>
+          <div class="hint">Applique le multiplicateur de pénétration régional (Occitanie ≈ 2,4× la moyenne, etc.).</div>
+        </div>
+        <div class="ctrl">
+          <label>Natalité 2025+ <output id="o-nat"></output></label>
+          <input type="range" id="s-nat" min="-15" max="10" value="0" step="1">
+          <div class="hint">Évolution annuelle des naissances futures par rapport à 2025 (645 000). 0 % = maintien.</div>
+        </div>
+        <div class="ctrl">
+          <label>Taux de pénétration 5-14 ans <output id="o-pen"></output></label>
+          <input type="range" id="s-pen" min="5" max="60" value="18" step="1">
+          <div class="hint">Part des enfants 5-14 ans licenciés rugby, au niveau national de référence. Défaut 18 ‰ (à calibrer FFR).</div>
+        </div>
+        <div class="ctrl">
+          <label>Part féminine cible en 2040 <output id="o-fem"></output></label>
+          <input type="range" id="s-fem" min="12" max="45" value="20" step="1">
+          <div class="hint">Montée progressive de 12 % (2024) vers la cible. Agit comme un multiplicateur du vivier capté.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="stat neutral"><div class="k">Licenciés 5-14 — 2024 (réf.)</div><div class="v" id="r-2024" style="font-size:30px">—</div><div class="sub">base de comparaison</div></div>
+      <div class="stat" id="card-2035"><div class="k">Projection 2035</div><div class="v" id="r-2035" style="font-size:30px">—</div><div class="sub" id="d-2035">—</div></div>
+      <div class="stat" id="card-2040"><div class="k">Projection 2040</div><div class="v" id="r-2040" style="font-size:30px">—</div><div class="sub" id="d-2040">—</div></div>
+    </div>
+
+    <figure id="fig-simu" style="margin-top:18px"></figure>
+    <div class="legend">
+      <span><i style="background:var(--ink-2)"></i>Effet démographie seule (pénétration & féminisation figées)</span>
+      <span><i style="background:var(--vert)"></i>Avec vos leviers (pénétration + féminisation)</span>
+    </div>
+
+    <div class="callout r" style="margin-top:18px">
+      <h4>Ce que le simulateur démontre</h4>
+      <p style="margin:.2em 0">À pénétration et féminisation <b>constantes</b>, la courbe bleue descend : c'est la démographie pure,
+      −15 à −20 % à l'horizon 2035-2038. Pour seulement <b>maintenir</b> l'effectif, il faut faire monter la verte au-dessus de
+      la bleue — c'est-à-dire gagner chaque année en pénétration et en féminisation <i>plus vite</i> que la base ne se réduit.
+      L'outil chiffre précisément l'effort requis.</p>
+    </div>
+    <p class="src"><b>Avertissement modèle :</b> le taux de pénétration par défaut (18 ‰) et le profil par âge sont des
+      hypothèses de cadrage, à remplacer par les effectifs FFR réels par classe d'âge (catégories M6→M14) et par comité territorial.
+      Le simulateur isole les trois forces — il ne prédit pas, il met en équation.</p>
+  </div>
+</section>
+
+<!-- ===================== 07 QUESTIONS ===================== -->
+<section class="panel" id="questions">
+  <div class="wrap">
+    <div class="sec-eyebrow">Panneau 07</div>
+    <h2>Questions stratégiques & leviers à instruire</h2>
+    <p class="intro">Les interrogations que cet outil ouvre pour APARE, à porter auprès de la FFR, de la LNR et de
+      l'Éducation nationale. Chacune est reliée à une donnée du tableau de bord.</p>
+
+    <h3><span class="num">7.1</span>Les interrogations</h3>
+    <div class="q"><div class="ql">Vivier · verrouillé</div><div class="qh">Acceptons-nous que le nombre de licenciés-base décroisse, ou fixons-nous un objectif de pénétration qui compense la démographie ?</div>
+      <p style="margin:.3em 0;font-size:14.5px">La baisse du vivier 5-14 ans est acquise jusqu'en 2038. La vraie décision politique est le <b>taux de captation</b> visé.</p></div>
+    <div class="q"><div class="ql">Territoire · ciseau</div><div class="qh">Faut-il défendre le maillage rural du Sud-Ouest (fusions, ententes) ou prioriser la conquête de la façade atlantique et du périurbain en croissance ?</div>
+      <p style="margin:.3em 0;font-size:14.5px">Les enfants se déplacent vers l'Ouest et les couronnes urbaines ; le rugby y est sous-implanté. Arbitrage défense vs conquête.</p></div>
+    <div class="q"><div class="ql">Urbain · QPV</div><div class="qh">Le rugby assume-t-il une stratégie d'implantation dans les quartiers prioritaires, ou laisse-t-il durablement cette jeunesse au football, au basket et à l'e-sport ?</div>
+      <p style="margin:.3em 0;font-size:14.5px">5,4 M d'habitants, 39 % de moins de 25 ans, mais 4 % des licences seulement. La France s'urbanise (93 % en aire d'attraction) : ignorer les QPV, c'est renoncer au vivier urbain.</p></div>
+    <div class="q"><div class="ql">Genre · plafond</div><div class="qh">Quel objectif chiffré de féminisation à 2030/2040, et avec quelle capacité d'accueil (créneaux, encadrantes, équipements) ?</div>
+      <p style="margin:.3em 0;font-size:14.5px">Seul levier numériquement capable de compenser la démographie. Passer de 12 % à 20 % ≈ +35 000 licences.</p></div>
+    <div class="q"><div class="ql">École · entonnoir</div><div class="qh">Quel taux de conversion « essai scolaire → licence club », et comment l'industrialiser via 2HSC et la convention FFR-UNSS ?</div>
+      <p style="margin:.3em 0;font-size:14.5px">L'école est le seul point qui touche 100 % d'une classe d'âge dans tous les territoires, y compris sans club.</p></div>
+    <div class="q"><div class="ql">Élite · pyramide</div><div class="qh">Une base qui rétrécit menace-t-elle le sommet (Top 14 / Pro D2 / Nationale), ou la performance élite peut-elle nourrir la base en retour ?</div>
+      <p style="margin:.3em 0;font-size:14.5px">Enjeu cœur APARE : modéliser le délai base→élite (~15-20 ans) et la dépendance du haut niveau à la profondeur du vivier.</p></div>
+    <div class="q"><div class="ql">Concurrence · arbitrage</div><div class="qh">Comment capter l'enfant plus tôt (5-7 ans) face au football et au judo, qui le fidélisent avant que le rugby n'entre en jeu ?</div>
+      <p style="margin:.3em 0;font-size:14.5px">Âge médian rugby 19,5 ans vs football 15,5, judo 8,5 : le rugby arrive tard dans la décision familiale.</p></div>
+
+    <h3><span class="num">7.2</span>Les leviers, hiérarchisés par impact démographique</h3>
+    <div class="grid g2">
+      <div class="card"><span class="tag g">Impact fort</span><h4 style="margin:.5em 0 .2em">Féminisation accélérée</h4><p style="font-size:14px;margin:0">Cible chiffrée + plan capacité d'accueil. Seul levier qui change l'ordre de grandeur.</p></div>
+      <div class="card"><span class="tag g">Impact fort</span><h4 style="margin:.5em 0 .2em">Pénétration scolaire (2HSC + toucher)</h4><p style="font-size:14px;margin:0">Touche tous les enfants, neutralise le frein « contact », ouvre les territoires sans club.</p></div>
+      <div class="card"><span class="tag g">Impact fort</span><h4 style="margin:.5em 0 .2em">Implantation QPV (guichet État)</h4><p style="font-size:14px;margin:0">Aller chercher la jeunesse urbaine là où elle est, sur financements publics déjà fléchés (aide clubs QPV 2025/26, ciblée filles).</p></div>
+      <div class="card"><span class="tag o">Impact moyen</span><h4 style="margin:.5em 0 .2em">Redéploiement territorial</h4><p style="font-size:14px;margin:0">Suivre les enfants : implanter/soutenir là où la démographie jeune progresse (Ouest, périurbain).</p></div>
+      <div class="card"><span class="tag o">Impact moyen</span><h4 style="margin:.5em 0 .2em">Captation précoce (5-7 ans)</h4><p style="font-size:14px;margin:0">Baby-rugby, partenariats périscolaires, pour entrer dans l'arbitrage familial avant le football.</p></div>
+      <div class="card"><span class="tag ghost">Défensif</span><h4 style="margin:.5em 0 .2em">Maillage rural (ententes/fusions)</h4><p style="font-size:14px;margin:0">Préserver l'existant là où le vivier se vide ; gestion de l'attrition plutôt que croissance.</p></div>
+      <div class="card"><span class="tag ghost">Transverse</span><h4 style="margin:.5em 0 .2em">Données : observatoire FFR par âge/territoire</h4><p style="font-size:14px;margin:0">Piloter au comité territorial et par classe d'âge fine — condition de tout le reste.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 CLUBS APARE × QPV ===================== -->
+<section class="panel" id="clubs">
+  <div class="wrap">
+    <div class="sec-eyebrow">Panneau 08</div>
+    <h2>Clubs APARE × QPV — la conquête à portée de bassin</h2>
+    <p class="intro">Les 44 clubs professionnels et semi-professionnels (Top 14, Pro D2, Nationale) cartographiés
+      par ville et croisés avec le potentiel QPV de leur bassin. Le constat est frappant : la plupart des clubs de
+      l'élite sont implantés dans des <b>villes qui possèdent des quartiers prioritaires</b> — un réservoir de jeunesse
+      urbaine <b>à leur porte</b>, aujourd'hui capté par le football et le basket, pas par le rugby. Exemples chiffrés
+      au quartier près : <b>Toulouse, 18 QPV et ~82 200 habitants</b> ; Montpellier, 10 QPV (~55 500) ; Perpignan, 9 QPV
+      (~29 900) ; Béziers, 3 QPV (~26 100). Le Grand Mirail toulousain à lui seul compte 35 685 habitants.</p>
+    <div class="note">Précision des données : les colonnes « QPV bassin » sont <b>exactes pour les 11 clubs d'Occitanie et Aurillac</b>
+      (population municipale 2020, géographie QPV 2024, par unité urbaine). Pour les autres régions, le tableau 8.2 donne les
+      agrégats régionaux exacts ; le détail par agglomération (Bordeaux, Lyon, Toulon, Paris, Nice, Rouen, Grenoble…) s'obtient
+      par la même méthode et peut être ajouté sur demande.</div>
+
+    <div class="callout r">
+      <h4>Un cadre d'aide à la décision — l'étude est à mener club par club</h4>
+      <p style="margin:.2em 0">Ce panneau croise les clubs et la géographie QPV au niveau de l'<b>agglomération</b> : il identifie
+      les opportunités et hiérarchise les priorités, mais <b>il ne remplace pas l'étude opérationnelle propre à chaque club</b>.
+      Chaque réalité est singulière et doit être instruite localement :</p>
+      <ul class="clean" style="margin:.3em 0">
+        <li>le <b>rayon réel de recrutement</b> du club et de son école de rugby (et non la seule commune-siège) ;</li>
+        <li>les <b>QPV précis du bassin</b>, leur population de jeunes (3-14 ans) et leur accessibilité (transport, distance au stade) ;</li>
+        <li>la <b>capacité d'accueil existante</b> : créneaux, éducateurs diplômés (dont Brevet Baby Rugby), équipements, sections féminines ;</li>
+        <li>les <b>relais</b> : collèges et lycées à conventionner (2HSC, FFR-UNSS), clubs amateurs partenaires, financements État « clubs QPV » mobilisables ;</li>
+        <li>l'<b>historique</b> local (actions déjà menées, échecs, réussites) et la volonté des dirigeants.</li>
+      </ul>
+      <p style="margin:.2em 0">Autrement dit : l'observatoire dit <b>où</b> et <b>pourquoi</b> agir ; le <b>comment</b> se construit club par club,
+      sur le terrain. Les chiffres QPV exacts fournis ici sont le point de départ de cette étude, pas sa conclusion.</p>
+    </div>
+
+    <div class="grid g4" style="margin:18px 0 6px">
+      <div class="stat neutral"><div class="k">Clubs APARE</div><div class="v" style="font-size:28px">44</div><div class="sub">14 Top 14 · 16 Pro D2 · 14 Nationale</div></div>
+      <div class="stat alert"><div class="k">Bassin QPV « Fort »</div><div class="v" id="kpi-fort" style="font-size:28px">—</div><div class="sub">grandes agglomérations à QPV multiples</div></div>
+      <div class="stat good"><div class="k">Clubs avec opportunité QPV</div><div class="v" id="kpi-opp" style="font-size:28px">—</div><div class="sub">Fort + Moyen : un vivier urbain sous-exploité</div></div>
+      <div class="stat neutral"><div class="k">Clubs en bassin rural</div><div class="v" id="kpi-rural" style="font-size:28px">—</div><div class="sub">QPV faible : enjeu = démographie & féminin</div></div>
+    </div>
+
+    <h3><span class="num">8.1</span>Les 44 clubs et le potentiel QPV de leur bassin</h3>
+    <div style="margin:6px 0 10px">
+      <button class="fbtn active" data-div="Toutes">Toutes divisions</button>
+      <button class="fbtn" data-div="Top 14">Top 14</button>
+      <button class="fbtn" data-div="Pro D2">Pro D2</button>
+      <button class="fbtn" data-div="Nationale">Nationale</button>
+    </div>
+    <div class="scrollbox"><table id="clubs-table">
+      <thead><tr>
+        <th data-c="0">Division</th><th data-c="1">Club</th><th data-c="2">Ville</th>
+        <th data-c="3">Dépt</th><th data-c="4">Région</th>
+        <th class="num" data-c="5">Rugby région ‰</th>
+        <th class="sorted" data-c="6">Potentiel QPV</th>
+        <th class="num" data-c="8">QPV bassin (hab.)</th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+    <p class="src">Division &amp; ville : LNR (Top 14, Pro D2) et FFR (Nationale), saison 2025-2026 — vérifiés.
+      Pénétration rugby régionale : INSEE/INJEP, IP n°1992. <b>Potentiel QPV</b> : classification stratégique du bassin.
+      <b>QPV bassin (hab.)</b> : population municipale en QPV de l'unité urbaine du club (recensement 2020, géographie QPV 2024) —
+      <b>chiffres exacts</b> pour les 11 clubs d'Occitanie et Aurillac (sources INSEE Flash régionaux, voir 8.2) ; « à préciser »
+      pour les autres régions, dont le détail par agglomération s'extrait des mêmes fichiers INSEE et de l'atlas ANCT « SIG-ville » (sig.ville.gouv.fr).
+      Pour Toulouse, le chiffre couvre toute l'unité urbaine (dont Colomiers, comptée à part pour sa commune).</p>
+
+    <h3><span class="num">8.2</span>Densité QPV par région — données exactes</h3>
+    <p style="max-width:840px">Chaque club s'inscrit d'abord dans la géographie QPV de sa région. Voici les agrégats
+      officiels 2024 (population 2020), qui donnent l'ordre de grandeur du réservoir et son intensité sociale.</p>
+    <div class="scrollbox"><table>
+      <thead><tr><th>Région</th><th class="num">QPV</th><th class="num">Habitants en QPV</th><th class="num">% population régionale</th><th class="num">Pauvreté en QPV</th></tr></thead>
+      <tbody>
+        <tr><td><b>Occitanie</b></td><td class="num">108</td><td class="num">393 100</td><td class="num">7,0 %</td><td class="num">51,0 %</td></tr>
+        <tr><td><b>Provence-Alpes-Côte d'Azur</b></td><td class="num">135</td><td class="num">539 000</td><td class="num">10,6 %</td><td class="num">48,7 %</td></tr>
+        <tr><td><b>Auvergne-Rhône-Alpes</b></td><td class="num">145</td><td class="num">462 970</td><td class="num">~6 %</td><td class="num">44,8 %</td></tr>
+        <tr><td><b>Nouvelle-Aquitaine</b></td><td class="num">83</td><td class="num">225 600</td><td class="num">3,7 %</td><td class="num">46,4 %</td></tr>
+        <tr><td><b>France métropolitaine</b></td><td class="num">1 362</td><td class="num">≈ 5 400 000</td><td class="num">8,1 %</td><td class="num">44,3 %</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src"><b>Sources :</b> INSEE Flash Occitanie n°139 (12/2024) ; PACA n°106 (10/2024) ; Auvergne-Rhône-Alpes n°147 (08/2024) ;
+      Insee Analyses Nouvelle-Aquitaine n°157 (11/2024). <b>Île-de-France</b> est la 1ʳᵉ région pour la population en QPV ;
+      la Seine-Saint-Denis y détient le record national avec 42 % de sa population en quartier prioritaire (taux de pauvreté QPV
+      en IDF : 37,9 %). Détail par agglomération des autres régions : INSEE « Données sur les quartiers 2024 » (réf. 8186144) et ANCT SIG-ville.</p>
+
+    <h3><span class="num">8.3</span>Répartition des clubs par potentiel QPV de bassin</h3>
+    <div id="bars-clubs-tier"></div>
+    <p class="src">Lecture : nombre de clubs APARE dont le bassin présente un potentiel QPV Fort / Moyen / Faible.</p>
+
+    <div class="callout r">
+      <h4>Deux rugbys, deux stratégies — à ne pas confondre</h4>
+      <p style="margin:.2em 0"><b>Les clubs métropolitains</b> (Toulouse, Bordeaux, Lyon, Montpellier, Paris, Nanterre, Toulon,
+      Perpignan, Grenoble, Béziers, Nice, Rouen, Lille-Marcq…) ont un réservoir QPV dans leur propre agglomération. Leur
+      enjeu n'est pas la démographie — les enfants sont là — mais la <b>captation</b> : aller les chercher avant le foot et le basket.
+      <b>Les clubs ruraux du Sud-Ouest</b> (Castres, Aurillac, Brive, Dax, Mont-de-Marsan, Biarritz, Périgueux, Niort…) sont, eux,
+      en première ligne de la <b>contraction du vivier rural</b> : pour eux, le cap est la défense du maillage, la féminisation et l'école.</p>
+    </div>
+
+    <div class="callout g">
+      <h4>La feuille de route par type de club</h4>
+      <ul class="clean" style="margin:.3em 0">
+        <li><b>Club métropolitain (QPV Fort/Moyen)</b> : être la locomotive de l'implantation du rugby dans ses QPV — école de rugby délocalisée, rugby <i>toucher</i> sans contact, sections féminines, sur financements État « clubs QPV » 2025/26. Le club pro comme marque qui ouvre les portes.</li>
+        <li><b>Club de bassin rural (QPV Faible)</b> : sécuriser le vivier existant (ententes, mutualisation d'écoles de rugby), accélérer le féminin et verrouiller le levier scolaire (EPS, 2HSC) là où il n'y a plus assez d'enfants pour remplir les catégories.</li>
+        <li><b>APARE, niveau fédéral</b> : porter auprès de la FFR/LNR une politique différenciée selon le type de bassin, plutôt qu'un modèle unique — et faire du réseau des clubs pros le bras armé de la conquête urbaine.</li>
+      </ul>
+    </div>
+    <p class="src"><b>Sources :</b> LNR (top14.lnr.fr, prod2.lnr.fr) et FFR pour la composition 2025-2026 des divisions ;
+      INSEE/INJEP IP n°1992 (pénétration régionale) ; ANCT-ONPV (géographie et données QPV : sig.ville.gouv.fr).
+      Le « potentiel QPV » est une grille de lecture stratégique, à affiner club par club avec les données de population QPV par agglomération.</p>
+  </div>
+</section>
+
+<!-- ===================== 09 MÉTHODOLOGIE ===================== -->
+<section class="panel" id="method">
+  <div class="wrap">
+    <div class="sec-eyebrow">Panneau 09</div>
+    <h2>Méthodologie, provenance & limites assumées</h2>
+    <p class="intro">Conformément à l'exigence d'exactitude : voici exactement d'où vient chaque chiffre, ce qui est
+      donnée observée, ce qui est hypothèse, et les fichiers open data à brancher pour passer du cadrage national
+      au détail par département × âge fin × sexe.</p>
+
+    <h3><span class="num">9.1</span>Sources primaires (toutes publiques et téléchargeables)</h3>
+    <div class="scrollbox"><table>
+      <thead><tr><th>Donnée</th><th>Source exacte</th><th>Granularité disponible</th></tr></thead>
+      <tbody>
+        <tr><td>Naissances annuelles, ICF</td><td>INSEE — Bilan démographique 2024 (Insee Première n°2033) ; « Les naissances en 2024 et séries longues »</td><td>National + <b>département & région</b>, séries longues</td></tr>
+        <tr><td>Projections de population</td><td>INSEE — « Projections de population 2018-2070 » (Omphale 2022), Insee Première n°1930</td><td><b>Département × sexe × âge quinquennal × année</b> jusqu'à 2070</td></tr>
+        <tr><td>Licences sportives (rugby & autres)</td><td>INJEP-MEDES — Recensement des licences et clubs (millésimes 2016→2024)</td><td><b>Fédération × sexe × âge × département/région</b></td></tr>
+        <tr><td>Panorama territorial des licences</td><td>INSEE/INJEP — « Panorama des licences olympiques Paris 2024 » (Insee Première n°1992, avril 2024)</td><td>Région & département ; par sport ; urbain/rural</td></tr>
+        <tr><td>Sport scolaire</td><td>Éducation nationale ; UNSS ; USEP ; INJEP « Chiffres-clés du sport »</td><td>National (UNSS aussi par académie)</td></tr>
+        <tr><td>Licences géocodées (commune/QPV)</td><td>data.gouv.fr — « Données géocodées du recensement des licences » (ministère des Sports)</td><td><b>Commune × QPV × sexe × âge</b></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><span class="num">9.2</span>Liens directs pour brancher les données fines</h3>
+    <ul class="clean" style="font-size:14.5px">
+      <li>INJEP — Recensement des licences 2024 (fichiers détaillés féd. × sexe × âge × dépt) : <span class="mono">injep.fr/donnee/recensement-des-licences-et-clubs-sportifs-2024/</span></li>
+      <li>INSEE — Projections Omphale, tableaux détaillés départements : <span class="mono">insee.fr/fr/statistiques/7747107</span></li>
+      <li>INSEE — Naissances 2024 et séries longues (national + dépt/région) : <span class="mono">insee.fr/fr/statistiques/8582147</span></li>
+      <li>INSEE/INJEP — Panorama licences (données xlsx) : <span class="mono">insee.fr/fr/statistiques/8070743</span> (onglet « Données »)</li>
+      <li>data.gouv.fr — Licences géocodées commune/QPV : <span class="mono">data.gouv.fr/datasets/donnees-geocodees-issues-du-recensement-des-licences…</span></li>
+      <li>ONPV — « Pratiques sportives et équipements dans les QPV » (déc. 2025) : <span class="mono">onpv.fr</span> ; INSEE — Portrait des nouveaux QPV (Insee Première n°2008) : <span class="mono">insee.fr/fr/statistiques/8236231</span></li>
+    </ul>
+
+    <h3><span class="num">9.3</span>Ce qui est donnée vs hypothèse</h3>
+    <ul class="clean" style="font-size:14.5px">
+      <li><b>Donnée observée (exacte) :</b> toutes les naissances jusqu'en 2025 (chiffres-clés INSEE, état civil) ; toutes les licences par sport/sexe/âge/territoire des millésimes INJEP ; les taux par région et département de l'IP n°1992.</li>
+      <li><b>Quasi-certain :</b> le vivier 5-14 ans jusque vers 2039 — il ne dépend que de naissances déjà survenues (au solde migratoire près, &lt; quelques % à ces âges).</li>
+      <li><b>Hypothèse réglable :</b> natalité 2026+ ; taux de pénétration rugby par âge (défaut 18 ‰, à calibrer FFR) ; trajectoire de féminisation. Ces trois paramètres sont explicites dans le simulateur.</li>
+      <li><b>Convention :</b> répartition garçons/filles via sex-ratio à la naissance 105/100 (≈ 51,2 %/48,8 %).</li>
+    </ul>
+
+    <h3><span class="num">9.4</span>Limites & angles morts</h3>
+    <ul class="clean" style="font-size:14.5px">
+      <li>Le recensement compte des <b>licences</b>, pas des <b>licenciés</b> (un individu peut en cumuler) — léger sur-comptage, constant entre fédérations.</li>
+      <li>Les chiffres rugby « +13,2 % en 2024 » et « +38 % féminines 2025 » sont des <b>effets d'événement</b> (CM 2023, CM féminine) — à ne pas extrapoler en tendance.</li>
+      <li>Le détail <b>par classe d'âge fine du rugby</b> (M6, M8… M14) n'est pas reproduit ici : il faut le fichier FFR/INJEP pour caler le profil par âge et le taux de pénétration réel.</li>
+      <li>Solde migratoire interne (familles qui déménagent vers l'Ouest/Sud) : visible dans Omphale au niveau régional, non modélisé finement ici.</li>
+      <li>Données arrêtées à juin 2026 ; les millésimes de licences 2025/2026 confirmeront ou non l'« atterrissage » post-Coupe du monde.</li>
+    </ul>
+
+    <h3><span class="num">9.5</span>Contrôle des données &amp; niveau de fiabilité</h3>
+    <p style="max-width:840px">Par souci de transparence, voici le statut de fiabilité de chaque jeu de données de l'outil.
+      Rien n'est présenté comme plus certain qu'il ne l'est.</p>
+    <div class="scrollbox"><table>
+      <thead><tr><th>Donnée</th><th>Statut</th><th>Source / contrôle</th></tr></thead>
+      <tbody>
+        <tr><td>Naissances 2014-2025</td><td><span class="qtag" style="background:#2F6E4F">VÉRIFIÉ</span></td><td>INSEE Chiffres-clés (13/01/2026) ; 2024 réconcilié (660 163 bulletins + 624 JDN = 660 787)</td></tr>
+        <tr><td>Naissances 2010-2013</td><td><span class="qtag" style="background:#B7892F">RÉFÉRENCE</span></td><td>Série INSEE standard (France hors Mayotte avant 2014) ; n'affecte que le bord de la matrice</td></tr>
+        <tr><td>Licences par sport (rugby, foot…), % femmes, âge médian</td><td><span class="qtag" style="background:#2F6E4F">VÉRIFIÉ</span></td><td>INSEE/INJEP, IP n°1992 (texte intégral)</td></tr>
+        <tr><td>Pénétration rugby par région (‰)</td><td><span class="qtag" style="background:#2F6E4F">VÉRIFIÉ</span></td><td>IP n°1992, figure 2</td></tr>
+        <tr><td>Densité sportive par département (101 valeurs)</td><td><span class="qtag" style="background:#B7892F">PUBLIÉ — à recouper</span></td><td>IP n°1992, figure 1 (toutes féd. olymp.) ; pour un usage chiffré fin, revérifier au fichier xlsx source</td></tr>
+        <tr><td>Urbain / rural par sport</td><td><span class="qtag" style="background:#2F6E4F">VÉRIFIÉ</span></td><td>IP n°1992, figure 3</td></tr>
+        <tr><td>QPV national (5,4 M ; 39 % &lt;25 ans ; 4 % des licences ; foot 27,7 %)</td><td><span class="qtag" style="background:#2F6E4F">VÉRIFIÉ</span></td><td>INSEE Insee Première n°2008 ; INJEP-MEDES ; ONPV (12/2025)</td></tr>
+        <tr><td>QPV par région (Occitanie, PACA, AURA, NA)</td><td><span class="qtag" style="background:#2F6E4F">VÉRIFIÉ</span></td><td>INSEE Flash régionaux 139 / 106 / 147 / Analyses 157</td></tr>
+        <tr><td>QPV par bassin de club — 11 clubs Occitanie + Aurillac</td><td><span class="qtag" style="background:#2F6E4F">VÉRIFIÉ</span></td><td>INSEE Flash 139 (somme par unité urbaine, recensement 2020)</td></tr>
+        <tr><td>QPV par bassin — autres clubs</td><td><span class="qtag" style="background:#8A8475">À PRÉCISER</span></td><td>Non renseigné (« à préciser ») plutôt qu'estimé ; source : INSEE 8186144 + ANCT SIG-ville</td></tr>
+        <tr><td>Liste des 44 clubs (division, ville)</td><td><span class="qtag" style="background:#2F6E4F">VÉRIFIÉ</span></td><td>LNR (Top 14, Pro D2) &amp; FFR (Nationale), saison 2025-2026</td></tr>
+        <tr><td>« Potentiel QPV » (Fort/Moyen/Faible)</td><td><span class="qtag" style="background:#B5302A">CLASSIFICATION</span></td><td>Grille stratégique de l'auteur (pas une mesure) ; à confirmer par l'étude club par club</td></tr>
+        <tr><td>Baby rugby (M6, +148 %, 75 % des EDR)</td><td><span class="qtag" style="background:#2F6E4F">VÉRIFIÉ</span></td><td>FFR (catégorie M6) ; vivier 3-5 ans calculé sur naissances INSEE</td></tr>
+        <tr><td>Taux de pénétration du simulateur (18 ‰)</td><td><span class="qtag" style="background:#B7892F">HYPOTHÈSE</span></td><td>Paramètre de cadrage réglable, à caler sur les effectifs FFR par âge</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Légende : <b>VÉRIFIÉ</b> = valeur exacte issue d'une source officielle contrôlée ; <b>RÉFÉRENCE</b> = valeur INSEE standard ;
+      <b>PUBLIÉ — à recouper</b> = valeur de la publication, à revérifier au fichier source pour un usage chiffré fin ;
+      <b>À PRÉCISER</b> = volontairement non renseigné ; <b>CLASSIFICATION</b> / <b>HYPOTHÈSE</b> = jugement ou paramètre, non une mesure.</p>
+
+    <div class="callout">
+      <h4>Pour aller au niveau département × âge fin × sexe</h4>
+      <p style="margin:.2em 0">Cet outil fournit le <b>cadre, la méthode et les ancrages nationaux exacts</b>. Pour produire, par exemple,
+      « nombre de filles de 5 ans en 2028 dans les Landes » : croiser (a) naissances 2023 du département 40 (fichier INSEE naissances dépt/région)
+      × (b) sex-ratio, puis (c) appliquer le taux de pénétration rugby M6 du comité territorial (fichier FFR/INJEP). La structure de calcul est
+      exactement celle du panneau 06, déclinée au niveau local.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="display:block">
+    <div class="apare-lock" id="ftr-logo"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;align-items:baseline">
+      <span><b>Observatoire du vivier — rugby français.</b> Note de travail APARE · données INSEE / INJEP-MEDES / Éducation nationale.</span>
+      <span>Outil d'aide à la décision — cadre stratégique, étude opérationnelle à mener club par club. V6 · juin 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const APARE_LOGO="data:image/png;base64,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";
+/* =================== DONNÉES (sourcées) =================== */
+
+/* Naissances vivantes, champ FRANCE (métropole + DOM ; + Mayotte depuis 2014).
+   Source : INSEE, Chiffres-clés "Naissances et taux de natalité", paru le 13/01/2026 (état civil).
+   2014→2025 = valeurs OFFICIELLES vérifiées (2023-2025 provisoires). 2010-2013 = série INSEE de référence. */
+const BIRTHS = {
+  2010:832799, 2011:823394, 2012:821047, 2013:811510,
+  2014:818565, 2015:798948, 2016:783640, 2017:769553, 2018:758590, 2019:753383,
+  2020:735196, 2021:742052, 2022:725997, 2023:677803, 2024:660787, 2025:645000
+};
+/* 'v' = valeur officielle vérifiée (chiffres-clés INSEE 2026) ; 'r' = série INSEE de référence (pré-2014) */
+const BIRTH_SRC = {2010:'r',2011:'r',2012:'r',2013:'r',
+  2014:'v',2015:'v',2016:'v',2017:'v',2018:'v',2019:'v',2020:'v',2021:'v',2022:'v',2023:'v',2024:'v',2025:'v'};
+const LAST_OBS = 2025;
+const BOY_SHARE = 0.512;
+
+/* Rugby par région — licences /1000 hab (IP 1992, fig.2) */
+const REGION_RUGBY = [
+  ['Occitanie',12],['Nouvelle-Aquitaine',11],['Auvergne-Rhône-Alpes',7],
+  ['Pays de la Loire',3],['Provence-Alpes-Côte d\'Azur',5],['Bretagne',4],
+  ['Centre-Val de Loire',4],['Île-de-France',3],['Corse',4],
+  ['Bourgogne-Franche-Comté',5],['Normandie',3],['Grand Est',2],['Hauts-de-France',2],
+  ['France (moyenne)',5]
+];
+
+/* Sports — licences 2022, %femmes, âge médian (IP 1992, fig.4) */
+const SPORTS = [
+  ['Football',2127500,10,15.5],['Tennis',1038400,30,16.5],['Équitation',682400,85,13.5],
+  ['Basketball',525500,34,13.5],['Judo',467300,32,8.5],['Handball',453200,38,14.5],
+  ['Golf',420200,27,56.5],['Natation',374300,55,10.5],['Rugby',350700,12,19.5],
+  ['Athlétisme',299600,48,17.5]
+];
+
+/* Urbain/rural — répartition des licences par type de commune, 2021 (IP 1992, fig.3) */
+const URBRUR = [
+  ['Rugby',26,32,25,17],['Football',28,30,25,16],['Équitation',24,28,30,18],
+  ['Handball',28,33,24,15],['Basketball',31,33,25,11],['Tennis',39,32,19,9],
+  ['Toutes féd. olymp.',33,31,23,13]
+];
+
+/* Départements — licences /1000 (toutes féd olymp été) + total (IP 1992, fig.1) */
+const DEPS = [
+['01','Ain',143,95600],['02','Aisne',114,59800],['03','Allier',128,42700],['04','Alpes-de-Hte-Provence',120,19900],
+['05','Hautes-Alpes',129,18100],['06','Alpes-Maritimes',142,157100],['07','Ardèche',131,43300],['08','Ardennes',120,32000],
+['09','Ariège',137,21100],['10','Aube',103,32100],['11','Aude',114,43300],['12','Aveyron',132,36800],
+['13','Bouches-du-Rhône',121,248900],['14','Calvados',139,96900],['15','Cantal',135,19400],['16','Charente',129,45400],
+['17','Charente-Maritime',140,92800],['18','Cher',132,39300],['19','Corrèze',137,32700],['21','Côte-d\'Or',129,69000],
+['22','Côtes-d\'Armor',155,94000],['23','Creuse',114,13000],['24','Dordogne',131,54000],['25','Doubs',130,71100],
+['26','Drôme',131,68200],['27','Eure',138,82200],['28','Eure-et-Loir',129,55400],['29','Finistère',144,132800],
+['2A','Corse-du-Sud',125,20400],['2B','Haute-Corse',115,21500],['30','Gard',116,88000],['31','Haute-Garonne',145,210900],
+['32','Gers',156,30100],['33','Gironde',149,249700],['34','Hérault',126,152900],['35','Ille-et-Vilaine',156,173100],
+['36','Indre',133,28700],['37','Indre-et-Loire',135,83300],['38','Isère',131,168600],['39','Jura',132,33900],
+['40','Landes',168,71500],['41','Loir-et-Cher',131,43000],['42','Loire',133,102300],['43','Haute-Loire',142,32200],
+['44','Loire-Atlantique',161,238500],['45','Loiret',134,92000],['46','Lot',141,24700],['47','Lot-et-Garonne',138,45300],
+['48','Lozère',131,10000],['49','Maine-et-Loire',151,124900],['50','Manche',153,75600],['51','Marne',112,63200],
+['52','Haute-Marne',122,20600],['53','Mayenne',168,51400],['54','Meurthe-et-Moselle',128,93200],['55','Meuse',120,21600],
+['56','Morbihan',153,118100],['57','Moselle',129,135900],['58','Nièvre',117,23300],['59','Nord',125,326200],
+['60','Oise',134,111400],['61','Orne',119,32700],['62','Pas-de-Calais',120,175000],['63','Puy-de-Dôme',137,91300],
+['64','Pyrénées-Atlantiques',164,114100],['65','Hautes-Pyrénées',144,33200],['66','Pyrénées-Orientales',119,57900],
+['67','Bas-Rhin',146,169400],['68','Haut-Rhin',129,99200],['69','Rhône',125,238900],['70','Haute-Saône',115,26700],
+['71','Saône-et-Loire',125,68600],['72','Sarthe',132,75000],['73','Savoie',126,56200],['74','Haute-Savoie',137,117000],
+['75','Paris',87,183300],['76','Seine-Maritime',134,168400],['77','Seine-et-Marne',127,183500],['78','Yvelines',166,242100],
+['79','Deux-Sèvres',144,53900],['80','Somme',120,68000],['81','Tarn',139,54500],['82','Tarn-et-Garonne',136,35900],
+['83','Var',133,146700],['84','Vaucluse',119,67100],['85','Vendée',151,106600],['86','Vienne',141,62200],
+['87','Haute-Vienne',135,50000],['88','Vosges',127,45300],['89','Yonne',116,38400],['90','Terr. de Belfort',123,17000],
+['91','Essonne',135,176900],['92','Hauts-de-Seine',145,237600],['93','Seine-Saint-Denis',78,130700],['94','Val-de-Marne',110,156700],
+['95','Val-d\'Oise',120,152300],['971','Guadeloupe',86,32600],['972','Martinique',83,29200],['973','Guyane',66,19500],
+['974','La Réunion',94,82100],['976','Mayotte',75,22400]
+];
+
+/* Multiplicateurs de pénétration régionale (rugby ‰ région / 5 ‰ national), IP1992 fig.2 */
+const REGION_MULT = {
+  'France entière':1.0,'Occitanie':2.4,'Nouvelle-Aquitaine':2.2,'Auvergne-Rhône-Alpes':1.4,
+  'PACA':1.0,'Bretagne':0.8,'Centre-Val de Loire':0.8,'Pays de la Loire':0.6,
+  'Île-de-France':0.6,'Hauts-de-France':0.4,'Grand Est':0.4,'Normandie':0.6
+};
+
+/* 44 clubs APARE (saison 2025-2026) : division, club, ville, dépt, région, pénétration rugby régionale (‰), potentiel QPV du bassin (3=Fort,2=Moyen,1=Faible).
+   Divisions/villes : Top 14 & Pro D2 (LNR), Nationale (FFR) — vérifiés. Pénétration ‰ : INSEE/INJEP IP1992 (par région).
+   Potentiel QPV : classification stratégique du bassin urbain (présence/poids des QPV dans l'agglomération) — chiffres exacts par commune sur le portail ANCT SIG-ville. */
+const CLUBS = [
+['Top 14','Stade Toulousain','Toulouse','31','Occitanie',12,3,18,82216],
+['Top 14','Union Bordeaux-Bègles','Bordeaux','33','Nouvelle-Aquitaine',11,3,0,0],
+['Top 14','Stade Rochelais','La Rochelle','17','Nouvelle-Aquitaine',11,2,0,0],
+['Top 14','Racing 92','Nanterre','92','Île-de-France',3,3,0,0],
+['Top 14','Stade Français Paris','Paris','75','Île-de-France',3,3,0,0],
+['Top 14','RC Toulon','Toulon','83','PACA',5,3,0,0],
+['Top 14','ASM Clermont Auvergne','Clermont-Ferrand','63','Auvergne-Rhône-Alpes',7,2,0,0],
+['Top 14','Castres Olympique','Castres','81','Occitanie',12,1,4,7377],
+['Top 14','Montpellier HR','Montpellier','34','Occitanie',12,3,10,55451],
+['Top 14','LOU Rugby','Lyon','69','Auvergne-Rhône-Alpes',7,3,0,0],
+['Top 14','Aviron Bayonnais','Bayonne','64','Nouvelle-Aquitaine',11,1,0,0],
+['Top 14','Section Paloise','Pau','64','Nouvelle-Aquitaine',11,2,0,0],
+['Top 14','USA Perpignan','Perpignan','66','Occitanie',12,3,9,29889],
+['Top 14','US Montauban','Montauban','82','Occitanie',12,2,3,6973],
+['Pro D2','RC Vannes','Vannes','56','Bretagne',4,1,0,0],
+['Pro D2','US Colomiers','Colomiers','31','Occitanie',12,2,1,4068],
+['Pro D2','Provence Rugby','Aix-en-Provence','13','PACA',5,2,0,0],
+['Pro D2','Valence Romans DR','Valence','26','Auvergne-Rhône-Alpes',7,2,0,0],
+['Pro D2','Oyonnax Rugby','Oyonnax','01','Auvergne-Rhône-Alpes',7,2,0,0],
+['Pro D2','CA Brive','Brive-la-Gaillarde','19','Nouvelle-Aquitaine',11,1,0,0],
+['Pro D2','SU Agen','Agen','47','Nouvelle-Aquitaine',11,2,0,0],
+['Pro D2','USON Nevers','Nevers','58','Bourgogne-Franche-Comté',5,2,0,0],
+['Pro D2','Stade Aurillacois','Aurillac','15','Auvergne-Rhône-Alpes',7,1,1,2280],
+['Pro D2','Soyaux-Angoulême XV','Angoulême','16','Nouvelle-Aquitaine',11,2,0,0],
+['Pro D2','FC Grenoble','Grenoble','38','Auvergne-Rhône-Alpes',7,3,0,0],
+['Pro D2','Biarritz Olympique','Biarritz','64','Nouvelle-Aquitaine',11,1,0,0],
+['Pro D2','AS Béziers Hérault','Béziers','34','Occitanie',12,3,3,26112],
+['Pro D2','US Dax','Dax','40','Nouvelle-Aquitaine',11,1,0,0],
+['Pro D2','Stade Montois','Mont-de-Marsan','40','Nouvelle-Aquitaine',11,1,0,0],
+['Pro D2','US Carcassonne','Carcassonne','11','Occitanie',12,2,5,10436],
+['Nationale','Stade Niçois','Nice','06','PACA',5,3,0,0],
+['Nationale','Rennes EC','Rennes','35','Bretagne',4,2,0,0],
+['Nationale','SC Albi','Albi','81','Occitanie',12,2,3,5354],
+['Nationale','RC Narbonne','Narbonne','11','Occitanie',12,2,3,10329],
+['Nationale','OL Marcquois','Marcq-en-Barœul','59','Hauts-de-France',2,3,0,0],
+['Nationale','US Bressane','Bourg-en-Bresse','01','Auvergne-Rhône-Alpes',7,2,0,0],
+['Nationale','RC Suresnes','Suresnes','92','Île-de-France',3,2,0,0],
+['Nationale','RC Massy Essonne','Massy','91','Île-de-France',3,2,0,0],
+['Nationale','Rouen Normandie','Rouen','76','Normandie',3,3,0,0],
+['Nationale','SO Chambéry','Chambéry','73','Auvergne-Rhône-Alpes',7,2,0,0],
+['Nationale','Niort RC','Niort','79','Nouvelle-Aquitaine',11,1,0,0],
+['Nationale','CA Périgueux','Périgueux','24','Nouvelle-Aquitaine',11,1,0,0],
+['Nationale','Stado Tarbes','Tarbes','65','Occitanie',12,2,3,8021],
+['Nationale','CS Bourgoin-Jallieu','Bourgoin-Jallieu','38','Auvergne-Rhône-Alpes',7,2,0,0]
+];
+
+/* =================== HELPERS =================== */
+const fmt = n => Math.round(n).toLocaleString('fr-FR');
+const fmt0 = n => Math.round(n).toLocaleString('fr-FR');
+const $ = s => document.querySelector(s);
+
+/* projected births for a given year, with annual rate r (% vs last observed) applied to LAST_OBS+ */
+function birthsOf(year, ratePct){
+  if(year<=LAST_OBS) return BIRTHS[year] || null;
+  const r = (ratePct||0)/100;
+  return BIRTHS[LAST_OBS] * Math.pow(1+r, year-LAST_OBS);
+}
+/* cohort of given age in given year, by sex */
+function cohort(age, year, sex, ratePct){
+  const by = year - age;
+  let b;
+  if(by<=LAST_OBS){ b = BIRTHS[by]; if(b==null) return null; }
+  else b = birthsOf(by, ratePct);
+  if(b==null) return null;
+  if(sex==='boys') return b*BOY_SHARE;
+  if(sex==='girls') return b*(1-BOY_SHARE);
+  return b;
+}
+
+/* =================== TABS =================== */
+document.querySelectorAll('#tabbar button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#tabbar button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('main .panel').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* =================== SVG LINE CHART (births) =================== */
+function lineChart(el, series, opt){
+  opt=opt||{};
+  const W=720,H=300,pl=54,pr=18,pt=20,pb=34;
+  const years=series.map(d=>d[0]), vals=series.map(d=>d[1]);
+  const xmin=Math.min(...years),xmax=Math.max(...years);
+  const ymax=opt.ymax||Math.max(...vals)*1.04, ymin=opt.ymin||0;
+  const X=y=>pl+(y-xmin)/(xmax-xmin)*(W-pl-pr);
+  const Y=v=>pt+(1-(v-ymin)/(ymax-ymin))*(H-pt-pb);
+  let g=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  // gridlines
+  for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4;const yy=Y(v);
+    g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#E3DCCD"/>`;
+    g+=`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#8A8475" font-family="ui-monospace,monospace">${(v/1000).toFixed(0)} k</text>`;}
+  // x labels
+  years.forEach(y=>{ if(y%2===0||y===xmax){ g+=`<text x="${X(y)}" y="${H-12}" text-anchor="middle" font-size="10.5" fill="#8A8475">${y}</text>`;}});
+  // observed vs projected split
+  const obs=series.filter(d=>d[0]<=LAST_OBS), prj=series.filter(d=>d[0]>=LAST_OBS);
+  const path=arr=>arr.map((d,i)=>(i?'L':'M')+X(d[0])+' '+Y(d[1])).join(' ');
+  if(prj.length>1) g+=`<path d="${path(prj)}" fill="none" stroke="#B7892F" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g+=`<path d="${path(obs)}" fill="none" stroke="#1C3A52" stroke-width="2.4"/>`;
+  // peak & last markers
+  obs.forEach(d=>{ if(d[0]===2010||d[0]===LAST_OBS){
+    g+=`<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="4" fill="${d[0]===2010?'#B5302A':'#1C3A52'}"/>`;
+    g+=`<text x="${X(d[0])}" y="${Y(d[1])-10}" text-anchor="middle" font-size="11" font-weight="700" fill="${d[0]===2010?'#B5302A':'#1C3A52'}" font-family="ui-monospace,monospace">${fmt(d[1])}</text>`;}});
+  g+=`</svg>`;
+  el.innerHTML=g;
+}
+
+/* small vivier chart for synthesis */
+function vivierMini(el){
+  // total 5-14 sum per year, observed where possible
+  const yrs=[]; for(let y=2014;y<=2040;y+=2) yrs.push(y);
+  const series=yrs.map(y=>{let s=0;for(let a=5;a<=14;a++){const c=cohort(a,y,'all',0);s+=c||0;}return [y,s];});
+  lineChart(el, series, {ymin:6000000/1,ymax:Math.max(...series.map(s=>s[1]))*1.05});
+}
+
+/* =================== BAR LISTS =================== */
+function barList(el, rows, opt){
+  opt=opt||{};
+  const max=opt.max||Math.max(...rows.map(r=>r[1]));
+  let h='';
+  rows.forEach(r=>{
+    const w=Math.max(2,(r[1]/max)*100);
+    const cls=(opt.highlight&&opt.highlight(r))?'rug':'';
+    h+=`<div class="bar-row"><div class="lab">${r[0]}</div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${w}%"></div></div>
+      <div class="bar-val">${opt.fmt?opt.fmt(r[1]):r[1]}</div></div>`;
+  });
+  el.innerHTML=h;
+}
+
+/* =================== SORTABLE TABLES =================== */
+function buildTable(tblId, data, cols, defaultSort){
+  const tbody=document.querySelector('#'+tblId+' tbody');
+  let sortCol=defaultSort, asc=false;
+  function render(){
+    const d=[...data].sort((a,b)=>{
+      const x=a[sortCol],y=b[sortCol];
+      if(typeof x==='number') return asc?x-y:y-x;
+      return asc?(''+x).localeCompare(y):(''+y).localeCompare(x);
+    });
+    tbody.innerHTML=d.map(r=>'<tr>'+cols.map(c=>`<td class="${c.num?'num':''}">${c.f?c.f(r[c.i]):r[c.i]}</td>`).join('')+'</tr>').join('');
+    document.querySelectorAll('#'+tblId+' th').forEach(th=>th.classList.toggle('sorted',+th.dataset.c===sortCol));
+  }
+  document.querySelectorAll('#'+tblId+' th').forEach(th=>{
+    th.addEventListener('click',()=>{const c=+th.dataset.c; if(c===sortCol)asc=!asc;else{sortCol=c;asc=false;} render();});
+  });
+  render();
+}
+
+/* =================== MATRIX =================== */
+function buildMatrix(sex){
+  const ages=[5,6,7,8,9,10,11,12,13,14];
+  const years=[2026,2028,2030,2032,2034,2036,2038,2040];
+  let h='<table class="matrix"><thead><tr><th style="text-align:left">Âge \\ Année</th>';
+  years.forEach(y=>h+=`<th class="num" style="text-align:center;cursor:default">${y}</th>`);
+  h+='</tr></thead><tbody>';
+  ages.forEach(a=>{
+    h+=`<tr><td class="lab">${a} ans</td>`;
+    years.forEach(y=>{
+      const by=y-a; const certain=by<=LAST_OBS;
+      const v=cohort(a,y,sex,0);
+      h+=`<td style="background:${certain?'#E8F1EA':'#F2E9D8'}">${v?fmt(v):'—'}</td>`;
+    });
+    h+='</tr>';
+  });
+  h+='</tbody></table>';
+  $('#matrix').innerHTML=h;
+}
+
+/* =================== SIMULATOR =================== */
+function simulate(){
+  const region=$('#s-region').value;
+  const nat=+$('#s-nat').value;
+  const pen=+$('#s-pen').value;          // ‰ at age band, national reference
+  const femTarget=+$('#s-fem').value;    // % in 2040
+  const mult=REGION_MULT[region]||1;
+  $('#o-region').textContent=region;
+  $('#o-nat').textContent=(nat>=0?'+':'')+nat+' %/an';
+  $('#o-pen').textContent=pen+' ‰';
+  $('#o-fem').textContent=femTarget+' %';
+
+  function vivier(year, rate){let s=0;for(let a=5;a<=14;a++){const c=cohort(a,year,'all',rate);s+=c||0;}return s;}
+  // female uplift: base 12% in 2024 → femTarget in 2040, linear; expressed as multiplier on captured pool
+  function femMult(year){
+    const base=12; const t=Math.min(1,Math.max(0,(year-2024)/(2040-2024)));
+    const part=base+(femTarget-base)*t;
+    // captured pool scales with (male share constant) + (female share growing): proxy multiplier
+    return (1 + (part-12)/100 * 1.0); // each extra point of women ≈ +1 point of captured base (simplified, documented)
+  }
+  // reference 2024 licenciés 5-14
+  const v2024=vivier(2024,0);
+  const lic2024=v2024*(pen/1000)*mult;
+  $('#r-2024').textContent=fmt(lic2024);
+
+  function lic(year,withLevers){
+    const v=vivier(year, withLevers?nat:0);
+    const p=pen/1000*mult;
+    const f=withLevers?femMult(year):femMult(2024);
+    // demography-only line keeps 2024 penetration & 2024 feminisation
+    return v*p*f;
+  }
+  function setCard(year,id,cardId){
+    const val=lic(year,true), d=((val/lic2024-1)*100);
+    $('#'+id).textContent=fmt(val);
+    $('#'+cardId.replace('card','d')||'').textContent='';
+    const sub=document.querySelector('#'+cardId+' .sub');
+    sub.textContent=(d>=0?'+':'')+d.toFixed(0)+'% vs 2024';
+    const card=$('#'+cardId);
+    card.classList.remove('alert','good','neutral');
+    card.classList.add(d<-2?'alert':(d>2?'good':'neutral'));
+  }
+  setCard(2035,'r-2035','card-2035');
+  setCard(2040,'r-2040','card-2040');
+
+  // chart 2024-2040
+  const yrs=[]; for(let y=2024;y<=2040;y++)yrs.push(y);
+  const demo=yrs.map(y=>[y, vivier(y,0)*(pen/1000)*mult*femMult(2024)]);
+  const lev =yrs.map(y=>[y, lic(y,true)]);
+  drawSimu(demo,lev,lic2024);
+}
+function drawSimu(demo,lev,ref){
+  const el=$('#fig-simu');
+  const W=720,H=300,pl=58,pr=18,pt=18,pb=34;
+  const all=demo.concat(lev);
+  const xmin=2024,xmax=2040;
+  const ymax=Math.max(...all.map(d=>d[1]))*1.08, ymin=Math.min(...all.map(d=>d[1]))*0.9;
+  const X=y=>pl+(y-xmin)/(xmax-xmin)*(W-pl-pr);
+  const Y=v=>pt+(1-(v-ymin)/(ymax-ymin))*(H-pt-pb);
+  let g=`<svg viewBox="0 0 ${W} ${H}">`;
+  for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4,yy=Y(v);
+    g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#E3DCCD"/>`;
+    g+=`<text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#8A8475" font-family="ui-monospace,monospace">${fmt(v)}</text>`;}
+  [2024,2028,2032,2036,2040].forEach(y=>g+=`<text x="${X(y)}" y="${H-12}" text-anchor="middle" font-size="10.5" fill="#8A8475">${y}</text>`);
+  const path=arr=>arr.map((d,i)=>(i?'L':'M')+X(d[0])+' '+Y(d[1])).join(' ');
+  g+=`<path d="${path(demo)}" fill="none" stroke="#1C3A52" stroke-width="2.4"/>`;
+  g+=`<path d="${path(lev)}" fill="none" stroke="#2F6E4F" stroke-width="2.4"/>`;
+  // ref line
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="#B5302A" stroke-width="1" stroke-dasharray="3 3"/>`;
+  g+=`<text x="${W-pr}" y="${Y(ref)-6}" text-anchor="end" font-size="10.5" fill="#B5302A">niveau 2024</text>`;
+  g+=`</svg>`;
+  el.innerHTML=g;
+}
+
+/* =================== INIT =================== */
+window.addEventListener('DOMContentLoaded',()=>{
+  // --- logo APARE (emblème ballon + sigle, charte bleu #1A3A5C / rouge #C0392B) ---
+  function ballEmblem(w, dark){
+    const ball = dark ? '#F4F1EA' : '#1A3A5C';
+    const lace = dark ? '#1A3A5C' : '#F4F1EA';
+    const h = Math.round(w*0.70);
+    return `<svg class="em" width="${w}" height="${h}" viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="APARE">`
+      +`<ellipse cx="20" cy="14" rx="18" ry="9.6" fill="${ball}" stroke="#C0392B" stroke-width="1.7"/>`
+      +`<line x1="5" y1="14" x2="35" y2="14" stroke="#C0392B" stroke-width="1.6"/>`
+      +`<g stroke="${lace}" stroke-width="1.6" stroke-linecap="round">`
+      +`<line x1="14" y1="10.6" x2="14" y2="17.4"/><line x1="18" y1="10" x2="18" y2="18"/>`
+      +`<line x1="22" y1="10" x2="22" y2="18"/><line x1="26" y1="10.6" x2="26" y2="17.4"/></g></svg>`;
+  }
+  const L='<img src="'+APARE_LOGO+'" alt="APARE">';
+  const hl=document.getElementById('hdr-logo');
+  if(hl) hl.innerHTML = '<span class="logo-chip">'+L+'</span>'
+    + `<div class="apare-word"><div class="apare-tag">Alliance des Présidents et Associations du Rugby de l'Élite</div></div>`;
+  const fl=document.getElementById('ftr-logo');
+  if(fl) fl.innerHTML = '<span class="logo-chip">'+L+'</span>'
+    + `<div class="apare-word"><div class="apare-tag">Alliance des Présidents et Associations du Rugby de l'Élite · 25 ans d'histoire</div></div>`;
+  const nl=document.getElementById('nav-logo');
+  if(nl) nl.innerHTML = L;
+  document.querySelectorAll('.sec-eyebrow').forEach(e=>{
+    const m=document.createElement('span'); m.className='sec-mark'; m.innerHTML=L; e.prepend(m);
+  });
+
+  // synthesis
+  vivierMini($('#fig-synth-vivier'));
+  barList($('#bars-synth-region'),
+    REGION_RUGBY.filter(r=>['Occitanie','Nouvelle-Aquitaine','Auvergne-Rhône-Alpes','France (moyenne)','Île-de-France','Pays de la Loire'].includes(r[0])),
+    {max:12,fmt:v=>v+' ‰',highlight:r=>r[0].startsWith('Occ')||r[0].startsWith('Nouv')});
+
+  // births
+  lineChart($('#fig-births'), Object.keys(BIRTHS).map(y=>[+y,BIRTHS[y]]), {ymin:600000,ymax:870000});
+
+  // baby rugby : vivier 3-5 ans
+  function viv35(y){return (cohort(3,y,'all',0)||0)+(cohort(4,y,'all',0)||0)+(cohort(5,y,'all',0)||0);}
+  const b26=viv35(2026), b30=viv35(2030);
+  if($('#baby-2026')) $('#baby-2026').textContent='≈ '+fmt(b26);
+  if($('#baby-2030')) $('#baby-2030').textContent='≈ '+fmt(b30);
+  if($('#baby-var')) $('#baby-var').textContent=((b30/b26-1)*100).toFixed(0)+' % vs 2026';
+  if($('#fig-baby')){const sb=[];for(let y=2016;y<=2040;y+=2)sb.push([y,viv35(y)]);
+    lineChart($('#fig-baby'), sb, {ymin:1800000,ymax:Math.max(...sb.map(s=>s[1]))*1.05});}
+
+  // matrix
+  buildMatrix('all');
+  $('#sexSel').addEventListener('change',e=>buildMatrix(e.target.value));
+
+  // territories
+  barList($('#bars-region-rug'), REGION_RUGBY, {max:12,fmt:v=>v+' ‰',highlight:r=>r[1]>=10});
+  buildTable('dep-table', DEPS, [
+    {i:0},{i:1},{i:2,num:true},{i:3,num:true,f:v=>fmt(v)}
+  ], 2);
+  // urban/rural (rural+periurban share)
+  barList($('#bars-urbrur'), URBRUR.map(r=>[r[0], r[3]+r[4]]),
+    {max:50,fmt:v=>v+' %',highlight:r=>r[0]==='Rugby'});
+
+  // sports
+  barList($('#bars-sports'), SPORTS.map(s=>[s[0],s[1]]),
+    {max:2127500,fmt:v=>fmt(v),highlight:r=>r[0]==='Rugby'});
+  buildTable('sports-table', SPORTS, [
+    {i:0},{i:1,num:true,f:v=>fmt(v)},{i:2,num:true,f:v=>v+' %'},{i:3,num:true,f:v=>v+' ans'}
+  ], 2);
+
+  // feminisation
+  barList($('#bars-fem'), [...SPORTS].sort((a,b)=>b[2]-a[2]).map(s=>[s[0],s[2]]),
+    {max:85,fmt:v=>v+' %',highlight:r=>r[0]==='Rugby'});
+
+  // simulator region select
+  const sel=$('#s-region');
+  Object.keys(REGION_MULT).forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r+' (×'+REGION_MULT[r]+')';sel.appendChild(o);});
+  ['s-region','s-nat','s-pen','s-fem'].forEach(id=>$('#'+id).addEventListener('input',simulate));
+  // --- Panneau 08 : Clubs APARE × QPV ---
+  const TIER={3:['Fort','#B5302A'],2:['Moyen','#B7892F'],1:['Faible','#8A8475']};
+  function qtag(v){const t=TIER[v];return '<span class="qtag" style="background:'+t[1]+'">'+t[0]+'</span>';}
+  const nFort=CLUBS.filter(c=>c[6]===3).length;
+  const nMoyen=CLUBS.filter(c=>c[6]===2).length;
+  const nRural=CLUBS.filter(c=>c[6]===1).length;
+  document.getElementById('kpi-fort').textContent=nFort;
+  document.getElementById('kpi-opp').textContent=(nFort+nMoyen)+' / 44';
+  document.getElementById('kpi-rural').textContent=nRural;
+  barList(document.getElementById('bars-clubs-tier'),
+    [['Bassin QPV — Fort',nFort],['Bassin QPV — Moyen',nMoyen],['Bassin QPV — Faible',nRural]],
+    {max:44,fmt:v=>v+' clubs',highlight:r=>r[0].indexOf('Fort')>=0});
+  let cFilter='Toutes', cSort=6, cAsc=false;
+  function renderClubs(){
+    const tb=document.querySelector('#clubs-table tbody');
+    let d=CLUBS.filter(c=>cFilter==='Toutes'||c[0]===cFilter);
+    d=d.slice().sort((a,b)=>{const x=a[cSort],y=b[cSort];
+      if(typeof x==='number') return cAsc?x-y:y-x;
+      return cAsc?(''+x).localeCompare(y):(''+y).localeCompare(x);});
+    tb.innerHTML=d.map(c=>'<tr><td>'+c[0]+'</td><td><b>'+c[1]+'</b></td><td>'+c[2]
+      +'</td><td class="num">'+c[3]+'</td><td>'+c[4]+'</td><td class="num">'+c[5]+' ‰</td><td>'+qtag(c[6])+'</td>'
+      +'<td class="num">'+(c[8]>0?'<b>'+fmt(c[8])+'</b> <span style="color:var(--muted-2)">('+c[7]+' QPV)</span>':'<span style="color:var(--muted-2)">à préciser</span>')+'</td></tr>').join('');
+    document.querySelectorAll('#clubs-table th').forEach(th=>th.classList.toggle('sorted',+th.dataset.c===cSort));
+  }
+  document.querySelectorAll('#clubs-table th').forEach(th=>th.addEventListener('click',()=>{
+    const c=+th.dataset.c; if(c===cSort)cAsc=!cAsc; else{cSort=c;cAsc=false;} renderClubs();}));
+  document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); cFilter=b.dataset.div; renderClubs();}));
+  renderClubs();
+
+  simulate();
+});
+</script>
+</body>
+</html>
